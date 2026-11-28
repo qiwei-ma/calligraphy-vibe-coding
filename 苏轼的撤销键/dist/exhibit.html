@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5eee0">
+  <meta name="description" content="从十张馆藏图中选三张，写上展签，排成自己的书法小展。">
+  <title>自选小展 · 苏轼的撤销键</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="exhibit.css">
+  <script src="progress.js" defer></script>
+  <script src="exhibit.js" defer></script>
+</head>
+<body>
+  <main class="shell exhibit-page">
+    <nav class="topbar" aria-label="返回入口">
+      <a href="index.html#choose">← 所有玩法</a>
+      <a href="studio.html#gallery">馆藏原图</a>
+    </nav>
+    <header class="mode-heading">
+      <h1>自选小展</h1>
+      <p>挑三张馆藏图，排好顺序，给每张写一句展签。</p>
+    </header>
+    <noscript><p>启用 JavaScript 后可以编辑小展。</p></noscript>
+
+    <section id="exhibit-themes" class="exhibit-themes" aria-labelledby="theme-title">
+      <h2 id="theme-title">找个题目起步</h2>
+      <div id="theme-list" class="theme-list"></div>
+    </section>
+
+    <div class="exhibit-workspace">
+      <section aria-labelledby="collection-title">
+        <div class="exhibit-section-title">
+          <h2 id="collection-title">馆藏图库</h2>
+          <a id="edit-link" class="quiet-link" href="#exhibit-edit">已选 0 / 3 · 编辑小展 ↓</a>
+        </div>
+        <div id="collection-list" class="exhibit-collection"></div>
+      </section>
+
+      <section id="exhibit-edit" aria-labelledby="edit-title">
+        <div class="exhibit-section-title">
+          <h2 id="edit-title">编辑小展</h2>
+          <span class="clue-label">进度保存于本机</span>
+        </div>
+        <div class="panel exhibit-editor">
+          <label for="exhibit-name">展名</label>
+          <input id="exhibit-name" type="text" placeholder="我的书法小展" maxlength="30" autocomplete="off">
+          <p id="edit-empty" class="clue-label">先从图库选图，或从一个题目起步。</p>
+          <ol id="selected-list" class="selected-works"></ol>
+          <div class="actions">
+            <button id="finish-exhibit" type="button" class="button primary" disabled>生成小展</button>
+          </div>
+          <p id="exhibit-status" class="feedback" role="status"></p>
+        </div>
+      </section>
+    </div>
+
+    <section id="exhibit-preview" class="exhibit-preview" aria-labelledby="preview-title" hidden>
+      <div class="exhibit-section-title">
+        <h2 id="preview-title" tabindex="-1">小展预览</h2>
+        <button id="download-exhibit" type="button" class="button" disabled>保存竖版 PNG</button>
+      </div>
+      <article class="exhibit-poster">
+        <header><h3 id="poster-title"></h3></header>
+        <div id="poster-works"></div>
+      </article>
+      <p id="download-status" class="feedback" role="status"></p>
+    </section>
+
+    <footer>
+      <a href="studio.html#gallery">查看馆藏出处与影像授权</a>
+    </footer>
+  </main>
+</body>
+</html>

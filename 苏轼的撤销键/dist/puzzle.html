@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5eee0">
+  <title>卷轴拼合 · 苏轼的撤销键</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="puzzle.css">
+  <script src="progress.js" defer></script>
+  <script src="puzzle.js" defer></script>
+</head>
+<body>
+  <main class="shell puzzle-shell">
+    <nav class="topbar" aria-label="卷轴拼合">
+      <a href="index.html#arcade">← 所有小游戏</a>
+      <a href="studio.html#gallery">馆藏原图</a>
+    </nav>
+
+    <header class="mode-heading">
+      <h1>卷轴拼合</h1>
+      <p>点两块墨迹，交换位置。用断开的笔画、纸纹和印章把原图拼回来。</p>
+    </header>
+
+    <div class="puzzle-layout">
+      <aside class="panel puzzle-controls">
+        <label for="puzzle-level">选择馆藏片段</label>
+        <select id="puzzle-level" name="puzzle-level"></select>
+        <p class="puzzle-tally" id="puzzle-tally" aria-live="polite"></p>
+        <div class="puzzle-tools">
+          <button class="button" id="puzzle-hint" type="button" aria-controls="puzzle-reference" aria-expanded="false">看原图</button>
+          <button class="button" id="puzzle-reset" type="button">重新打乱</button>
+        </div>
+        <figure class="puzzle-reference" id="puzzle-reference" hidden>
+          <img id="puzzle-reference-image" alt="">
+          <figcaption><a class="quiet-link" id="puzzle-reference-source" target="_blank" rel="noopener noreferrer">查看馆藏</a></figcaption>
+        </figure>
+      </aside>
+
+      <section class="panel puzzle-stage" aria-labelledby="puzzle-title">
+        <div class="puzzle-stage-heading">
+          <div>
+            <p class="puzzle-meta" id="puzzle-meta"></p>
+            <h2 id="puzzle-title"></h2>
+          </div>
+          <p class="puzzle-moves" id="puzzle-moves" aria-live="polite"></p>
+        </div>
+        <p class="puzzle-feedback" id="puzzle-status" role="status"></p>
+        <div class="puzzle-board" id="puzzle-board" role="group" aria-label="拼图棋盘"></div>
+
+        <section class="puzzle-result" id="puzzle-result" aria-labelledby="puzzle-result-title" hidden>
+          <h3 id="puzzle-result-title">原卷拼合完成</h3>
+          <p id="puzzle-result-copy"></p>
+          <p class="puzzle-credit" id="puzzle-credit"></p>
+          <div class="puzzle-result-actions">
+            <a class="button" id="puzzle-source" target="_blank" rel="noopener noreferrer">查看馆藏</a>
+            <a class="quiet-link" id="puzzle-license" target="_blank" rel="noopener noreferrer"></a>
+            <button class="button primary" id="puzzle-next" type="button">拼下一幅 →</button>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <noscript><p>启用浏览器的 JavaScript 即可游玩。</p></noscript>
+  </main>
+</body>
+</html>

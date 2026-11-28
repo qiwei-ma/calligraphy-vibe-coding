@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5eee0">
+  <meta name="description" content="把真实手写的高低、快慢和停顿变成六个音乐挑战。">
+  <title>笔迹有声 · 苏轼的撤销键</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="sound.css">
+  <script src="progress.js" defer></script>
+  <script src="sound.js" defer></script>
+</head>
+<body>
+  <main class="shell workbench sound-page">
+    <nav class="topbar" aria-label="返回入口">
+      <a href="index.html#choose">← 所有玩法</a>
+      <span id="sound-progress" class="rank" role="status">完成 0 / 6 关</span>
+    </nav>
+    <header class="mode-heading">
+      <h1>笔迹有声</h1>
+      <p>笔尖越高，音越高。快慢和提笔时的停顿，也会写进声音里。</p>
+    </header>
+    <noscript><p>启用 JavaScript 后可以手写和播放。</p></noscript>
+    <div id="sound-challenges" class="challenge-list sound-challenges" role="group" aria-label="选择挑战"></div>
+    <section id="sound-stage" class="panel sound-stage" aria-labelledby="sound-title" hidden>
+      <header>
+        <h2 id="sound-title" class="activity-title"></h2>
+        <p id="sound-instruction" class="sound-instruction"></p>
+      </header>
+      <div class="sound-workspace">
+        <aside class="sound-reference">
+          <figure class="specimen"><img id="sound-reference" alt="" width="400" height="400"></figure>
+          <div>
+            <label for="sound-glyph">选例字</label>
+            <select id="sound-glyph"></select>
+            <button id="sound-guide" class="button" type="button" aria-pressed="false">显示底稿</button>
+          </div>
+        </aside>
+        <div>
+          <div class="write-pad sound-pad">
+            <img id="sound-guide-image" class="trace-guide" alt="" width="400" height="400" aria-hidden="true" hidden>
+            <canvas id="sound-board" width="720" height="720" aria-label="有声笔迹画板">使用支持画板的浏览器进行书写。</canvas>
+          </div>
+          <div class="actions sound-actions">
+            <button id="sound-undo" class="button" type="button" disabled>撤销一笔</button>
+            <button id="sound-clear" class="button" type="button" disabled>重写</button>
+            <button id="sound-play" class="button" type="button" disabled>播放这遍</button>
+          </div>
+        </div>
+      </div>
+      <div id="sound-compare" class="actions sound-compare" hidden>
+        <button id="sound-first" class="button" type="button">留作第一遍</button>
+        <button id="sound-reset-first" class="button" type="button" hidden>重录第一遍</button>
+      </div>
+      <div class="sound-check">
+        <button id="sound-check" class="button primary" type="button" disabled>检查挑战</button>
+        <button id="sound-best" class="button" type="button" hidden>播放最佳</button>
+        <span id="sound-best-label" class="rank"></span>
+      </div>
+      <p id="sound-feedback" class="feedback sound-feedback" role="status"></p>
+      <p id="sound-playback-status" class="feedback sound-feedback" role="status"></p>
+    </section>
+    <footer>例字影像由国立故宫博物院提供，依 CC BY 4.0 授权裁切。<a href="studio.html#gallery">原卷与授权</a></footer>
+  </main>
+</body>
+</html>

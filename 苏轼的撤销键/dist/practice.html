@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5eee0">
+  <meta name="description" content="从三件馆藏里选一个字，临写两遍，比较和回看自己的笔迹。">
+  <title>临写室 · 苏轼的撤销键</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="practice.css">
+  <script src="progress.js" defer></script>
+  <script src="practice.js" defer></script>
+</head>
+<body>
+  <main class="shell workbench practice-page">
+    <nav class="topbar" aria-label="返回入口">
+      <a href="index.html#choose">← 所有玩法</a>
+      <span id="practice-progress" class="rank" role="status">已练 0 / 8 字</span>
+    </nav>
+    <header class="mode-heading">
+      <h1>临写室</h1>
+      <p>看一个原帖字形，写两遍，再比较自己的笔迹。</p>
+    </header>
+    <div id="characters" class="challenge-list character-list" role="group" aria-label="选择临写字"></div>
+    <noscript><p>启用 JavaScript 后可以在画板上临写。</p></noscript>
+    <section id="practice-stage" class="practice-stage" aria-label="临写画板" hidden>
+      <aside class="reference">
+        <figure>
+          <button id="enlarge-specimen" class="specimen reference-zoom" type="button" aria-label="放大原帖例字">
+            <img id="specimen-image" alt="" width="400" height="400">
+            <span aria-hidden="true">放大</span>
+          </button>
+        </figure>
+        <div class="reference-copy">
+          <h2 id="reference-title">原帖</h2>
+          <p id="reference-phrase"></p>
+          <p id="reference-tip"></p>
+          <a id="reference-source" href="" target="_blank" rel="noopener">馆藏出处 ↗</a>
+        </div>
+      </aside>
+
+      <div class="practice-col">
+        <section id="writing-area" aria-labelledby="writing-title">
+          <div class="writing-header">
+            <h2 id="writing-title"></h2>
+            <button id="toggle-guide" class="button guide-button" type="button" aria-pressed="true">底稿</button>
+          </div>
+          <figure>
+            <div class="write-pad">
+              <img id="trace-guide" class="trace-guide" alt="" width="400" height="400" draggable="false" aria-hidden="true">
+              <canvas id="writing-board" width="720" height="720" aria-label="手写画板">
+                使用支持画板的浏览器进行临写。
+              </canvas>
+            </div>
+          </figure>
+          <div class="actions practice-actions">
+            <button id="undo-stroke" class="button" type="button" disabled>撤销一笔</button>
+            <button id="clear-writing" class="button" type="button" disabled>清空</button>
+            <button id="save-writing" class="button primary" type="button" disabled></button>
+          </div>
+        </section>
+
+        <section id="comparison" aria-labelledby="comparison-title" hidden>
+          <h2 id="comparison-title" tabindex="-1">两遍对照</h2>
+          <div class="attempt-list">
+            <figure>
+              <canvas id="first-preview" class="attempt-paper" width="720" height="720" aria-label="第一次临写的笔迹"></canvas>
+              <figcaption>
+                <span>第一遍</span>
+                <button id="replay-first" class="button replay-button" type="button">回放</button>
+              </figcaption>
+            </figure>
+            <figure>
+              <canvas id="second-preview" class="attempt-paper" width="720" height="720" aria-label="第二次临写的笔迹"></canvas>
+              <figcaption>
+                <span>第二遍</span>
+                <button id="replay-second" class="button replay-button" type="button">回放</button>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="actions comparison-actions">
+            <button id="redo-character" class="button" type="button">再写两遍</button>
+            <button id="export-writing" class="button" type="button">保存笔迹图片</button>
+          </div>
+        </section>
+        <p id="practice-feedback" class="feedback practice-feedback" role="status"></p>
+      </div>
+    </section>
+
+    <nav id="practice-nav" class="practice-navigation" aria-label="前后选字" hidden>
+      <button id="previous-character" class="button" type="button">上一字</button>
+      <button id="next-character" class="button primary" type="button">下一字</button>
+    </nav>
+    <dialog id="specimen-dialog" class="reference-dialog" aria-labelledby="enlarged-title">
+      <div class="writing-header">
+        <h2 id="enlarged-title">原帖例字</h2>
+        <form method="dialog"><button class="button" type="submit">关闭</button></form>
+      </div>
+      <img id="enlarged-specimen" alt="" width="400" height="400">
+    </dialog>
+    <footer>
+      例字影像由国立故宫博物院提供，依 CC BY 4.0 授权裁切。
+      <a href="studio.html#gallery">原卷与授权</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5eee0">
+  <title>墨迹翻牌 · 苏轼的撤销键</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="arcade.css">
+  <script src="progress.js" defer></script>
+  <script src="match.js" defer></script>
+</head>
+<body>
+  <main class="shell workbench">
+    <nav class="topbar" aria-label="返回入口">
+      <a href="index.html#arcade">← 所有小游戏</a>
+      <span id="match-tally" class="rank"></span>
+    </nav>
+    <header class="mode-heading">
+      <h1>墨迹翻牌</h1>
+      <p>每次翻两张，把原帖字形或片段和它的文字线索配成一对。</p>
+    </header>
+    <nav id="match-levels" class="arcade-tabs" aria-label="选择牌局"></nav>
+    <h2 id="match-title" class="activity-title" tabindex="-1"></h2>
+    <p id="match-rule" class="clue"></p>
+    <p id="match-count" class="arcade-count"></p>
+    <div id="match-deck" class="match-deck" role="group" aria-label="翻牌区"></div>
+    <p id="match-feedback" class="arcade-feedback" role="status">翻两张牌看看。</p>
+    <p id="match-note" class="match-pair-note" hidden></p>
+    <div class="actions match-controls">
+      <button id="match-reset" class="button" type="button">洗牌重来</button>
+      <button id="match-next" class="button primary" type="button" hidden>下一局 →</button>
+    </div>
+    <footer class="arcade-credit">
+      图像取自国立故宫博物院及大都会艺术博物馆。
+      <a href="studio.html#gallery">馆藏出处与授权</a>
+    </footer>
+    <noscript><p>启用 JavaScript 后可以翻牌。</p></noscript>
+  </main>
+</body>
+</html>

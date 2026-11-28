@@ -1,0 +1,212 @@
+.practice-page {
+  max-width: 700px;
+}
+
+.character-list {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
+
+.character-list .character-button {
+  position: relative;
+  min-width: 0;
+  min-height: 44px;
+  font: 700 clamp(18px, 4vw, 22px)/1 var(--serif);
+}
+
+.character-button.is-done::after {
+  position: absolute;
+  right: 5px;
+  top: 4px;
+  content: "✓";
+  color: var(--green);
+  font: 700 10px/1 var(--sans);
+}
+
+.practice-stage {
+  display: grid;
+  grid-template-columns: minmax(116px, .43fr) minmax(0, 1fr);
+  padding: 13px;
+  gap: 15px;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  background: #f9f3e7;
+}
+
+.reference {
+  min-width: 0;
+}
+
+.reference-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+}
+
+.reference-zoom span {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  border-radius: 3px;
+  padding-inline: 4px;
+  background: #37261c;
+  color: #fff2de;
+  font-size: 10px;
+}
+
+.reference-dialog {
+  width: min(400px, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+  padding: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  color: var(--ink);
+  background: var(--light);
+}
+
+.reference-dialog::backdrop {
+  background: #26201893;
+}
+
+.reference-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.reference-copy {
+  display: grid;
+  gap: 3px;
+  padding-top: 7px;
+}
+
+.reference-copy h2 {
+  font-size: clamp(18px, 4.6vw, 25px);
+}
+
+.reference-copy p,
+.reference-copy a {
+  color: var(--faded);
+  font-size: 12px;
+  text-wrap: pretty;
+}
+
+.reference-copy a {
+  color: var(--wine);
+  width: fit-content;
+}
+
+.writing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  gap: 6px;
+}
+
+.writing-header h2,
+#comparison-title {
+  font-size: clamp(21px, 5.5vw, 27px);
+}
+
+.guide-button,
+.replay-button {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.practice-page .write-pad {
+  background-color: #fffcf1;
+}
+
+.practice-page .trace-guide {
+  mix-blend-mode: multiply;
+  opacity: .32;
+}
+
+.trace-guide.is-rubbing {
+  filter: grayscale(1) invert(1) contrast(1.2);
+  opacity: .30;
+}
+
+.practice-page #writing-board {
+  cursor: crosshair;
+}
+
+.practice-page .practice-actions,
+.practice-page .comparison-actions {
+  margin: 9px 0 0;
+}
+
+.practice-actions .button,
+.comparison-actions .button {
+  padding-inline: 10px;
+}
+
+.practice-page .attempt-list {
+  margin: 8px 0;
+}
+
+.attempt-paper {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: #fffcf1;
+}
+
+.practice-page .attempt-list figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+}
+
+.practice-feedback {
+  margin: 7px 0 0;
+  min-height: 1.5em;
+}
+
+.practice-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+@media (max-width: 510px) {
+  .practice-stage {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .reference {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+  }
+
+  .reference-copy {
+    padding-top: 0;
+  }
+
+  .reference-copy h2 {
+    font-size: 17px;
+  }
+
+  .guide-button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 360px) {
+  .character-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

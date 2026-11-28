@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5eee0">
+  <title>行序走读 · 苏轼的撤销键</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="arcade.css">
+  <script src="progress.js" defer></script>
+  <script src="routes-data.js" defer></script>
+  <script src="routes.js" defer></script>
+</head>
+<body>
+  <main class="shell workbench">
+    <nav class="topbar" aria-label="返回入口">
+      <a href="index.html#arcade">← 所有小游戏</a>
+      <span id="route-tally" class="rank"></span>
+    </nav>
+    <header class="mode-heading">
+      <h1>行序走读</h1>
+      <p>按阅读次序点原帖。每读到一处，就揭晓一段释文。</p>
+    </header>
+    <nav id="route-levels" class="arcade-tabs" aria-label="选择原帖路线"></nav>
+    <h2 id="route-title" class="activity-title" tabindex="-1"></h2>
+    <p id="route-intro" class="clue"></p>
+    <div class="route-feedback-row">
+      <p id="route-feedback" class="arcade-feedback" role="status"></p>
+      <button id="route-hint" class="button" type="button">提示下一处</button>
+    </div>
+    <figure>
+      <div id="route-photo" class="route-photo">
+        <img id="route-image" alt="">
+        <div id="route-trails" class="route-trails" aria-hidden="true"></div>
+        <div id="route-points" class="route-points" role="group" aria-label="原帖阅读标记"></div>
+      </div>
+      <figcaption class="arcade-credit">
+        <a id="route-source" href="" target="_blank" rel="noopener noreferrer"></a>
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 图像经裁切
+      </figcaption>
+    </figure>
+    <ol class="route-reading" id="route-reading" aria-label="已经揭晓的释文"></ol>
+    <p id="route-note" class="match-pair-note" hidden></p>
+    <div class="actions route-actions">
+      <button id="route-reset" class="button" type="button">重读这一段</button>
+      <button id="route-next" class="button primary" type="button" hidden>读下一段 →</button>
+    </div>
+    <footer class="arcade-credit"><a href="studio.html#gallery">查看馆藏图和授权</a></footer>
+    <noscript><p>启用 JavaScript 后可以在原帖上点出阅读顺序。</p></noscript>
+  </main>
+</body>
+</html>

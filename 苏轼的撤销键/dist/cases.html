@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4ede1">
+  <meta name="description" content="在苏轼的《寒食帖》原帖里找出五处线索，读懂补写、点去和换列。">
+  <title>墨迹侦探 · 苏轼的撤销键</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="game.css?v=3">
+  <script src="progress.js" defer></script>
+  <script src="game.js?v=3" defer></script>
+</head>
+<body>
+  <main class="game">
+    <nav class="case-nav" aria-label="返回书房"><a href="index.html">← 回书房</a></nav>
+    <header class="masthead">
+      <div class="collection">北宋 · 黄州寒食诗</div>
+      <h1>苏轼的<span>撤销键</span></h1>
+    </header>
+
+    <section id="gameplay" aria-labelledby="question">
+      <div class="round-meta">
+        <div class="progress">
+          <span id="progress"></span>
+          <span id="progress-bars" class="progress-bars" aria-hidden="true"></span>
+        </div>
+        <button class="restart" id="restart" type="button" hidden>从头开始</button>
+      </div>
+      <h2 id="question" tabindex="-1">哪个字是后来补上的？</h2>
+      <p class="prompt" id="prompt">点选原帖上的一处标记。</p>
+
+      <figure class="evidence">
+        <div class="stage" id="stage">
+          <div class="ink-layer">
+            <img id="ink-image" alt="" decoding="async" draggable="false">
+          </div>
+          <div class="hotspots" id="hotspots" role="group" aria-label="原帖上的选项"></div>
+          <span id="origin-ring" class="answer-ring origin-ring" aria-hidden="true" hidden></span>
+          <span class="answer-ring" aria-hidden="true"></span>
+        </div>
+        <figcaption>
+          <span>苏轼《寒食帖》原帖局部</span>
+          <a href="https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&amp;id=14714"
+             target="_blank" rel="noopener noreferrer">馆藏出处<span aria-hidden="true"> ↗</span></a>
+        </figcaption>
+      </figure>
+
+      <div id="choices" class="choices" role="group" aria-label="选一个位置"></div>
+
+      <div id="reveal" class="reveal" hidden>
+        <div class="reveal-copy">
+          <div id="answer-glyph" class="answer-glyph" aria-hidden="true"></div>
+          <div>
+            <p class="answer-status" id="answer-status"></p>
+            <h3 id="answer-title" tabindex="-1"></h3>
+            <p id="answer-note"></p>
+          </div>
+        </div>
+        <button id="advance" class="advance" type="button"></button>
+      </div>
+      <noscript><p>打开浏览器的 JavaScript 后即可开始。</p></noscript>
+    </section>
+
+    <section id="completion" class="completion" aria-labelledby="completion-title" hidden>
+      <div class="completion-header">
+        <h2 id="completion-title" tabindex="-1">你读完了五处墨迹</h2>
+        <p id="score"></p>
+      </div>
+      <dl class="recap">
+        <div><dt>补写</dt><dd>把「病」补在「少」的右侧</dd></div>
+        <div><dt>点去</dt><dd>用墨点删去多写的「雨」和「子」</dd></div>
+        <div><dt>重读</dt><dd>「年」下的小记号让它读两遍</dd></div>
+        <div><dt>换列</dt><dd>从列底的「不」读到左边的「起」</dd></div>
+      </dl>
+      <button id="replay" class="advance" type="button">重玩五关 ↻</button>
+      <a class="case-back" href="index.html#choose">换一种玩法 →</a>
+    </section>
+
+    <details class="credits">
+      <summary>图像与释文</summary>
+      <p>《北宋苏东坡书黄州寒食诗》卷，国立故宫博物院，台北。使用馆方影像并裁切。</p>
+      <p>
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">图像许可 CC BY 4.0</a>
+        <a href="https://digitalarchive.npm.gov.tw/Collection/Detail/21976?dep=P" target="_blank" rel="noopener noreferrer">拓本释文</a>
+      </p>
+    </details>
+  </main>
+</body>
+</html>

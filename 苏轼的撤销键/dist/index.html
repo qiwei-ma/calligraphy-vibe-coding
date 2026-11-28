@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5eee0">
+  <meta name="description" content="用馆藏影像拼原卷、记字形、沿字列读原文，也可以用手机写出自己的笔迹旋律。">
+  <title>苏轼的撤销键</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="arcade.css">
+  <script src="progress.js" defer></script>
+  <script src="home.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="cover">
+      <div class="cover-copy">
+        <p class="eyebrow">黄州寒食诗 · 书法互动</p>
+        <h1>苏轼的<span>撤销键</span></h1>
+        <p class="lede">从《寒食帖》的一处改字出发，拼原卷、认字形，或把自己的运笔节奏变成声音。</p>
+        <div class="cover-actions">
+          <a class="button primary" href="#arcade">玩新小游戏 <span aria-hidden="true">↓</span></a>
+          <a class="button light" href="cases.html">五关找字 · 录屏入口</a>
+        </div>
+      </div>
+      <figure class="cover-art">
+        <img src="assets/collection/hanshi-opening.webp" alt="苏轼《寒食帖》卷首的墨迹与藏印" fetchpriority="high">
+        <figcaption>《黄州寒食诗》卷首 · 国立故宫博物院 · CC BY 4.0</figcaption>
+      </figure>
+    </header>
+
+    <section class="arcade-set" id="arcade" aria-labelledby="arcade-title">
+      <div class="section-head">
+        <div>
+          <h2 id="arcade-title">四种新小游戏</h2>
+          <p>可以从任意一关开始。走读、拼图和翻牌的局面会留在本机。</p>
+        </div>
+      </div>
+      <div class="card-grid">
+        <a class="mode-card" href="puzzle.html" data-progress="puzzle" data-total="10">
+          <img src="assets/collection/huang-postscript.webp" alt="" loading="lazy">
+          <span class="card-type">交换两块</span>
+          <h3>卷轴拼合</h3>
+          <p>把打散的馆藏图接回来，留意字列、墨迹和藏印。</p>
+          <span class="card-detail"><span>10 幅 · 9–16 块</span><span class="card-progress"></span></span>
+        </a>
+        <a class="mode-card" href="routes.html" data-progress="routes" data-total="8">
+          <img src="assets/collection/hanshi-ending.webp" alt="" loading="lazy">
+          <span class="card-type">循墨迹走</span>
+          <h3>行序走读</h3>
+          <p>点原帖里的下一列，一段段接出真实释文。</p>
+          <span class="card-detail"><span>8 段 · 35 个阅读点</span><span class="card-progress"></span></span>
+        </a>
+        <a class="mode-card" href="match.html" data-progress="match" data-total="8">
+          <img src="assets/trace/zhi.webp" alt="" loading="lazy">
+          <span class="card-type">找出一对</span>
+          <h3>墨迹翻牌</h3>
+          <p>翻出原帖字形，再找它对应的今字、原句或题签。</p>
+          <span class="card-detail"><span>8 局 · 3–8 对</span><span class="card-progress"></span></span>
+        </a>
+        <a class="mode-card" href="sound.html" data-progress="sound" data-total="6">
+          <img src="assets/trace/nian.webp" alt="" loading="lazy">
+          <span class="card-type">写完再听</span>
+          <h3>笔迹有声</h3>
+          <p>提笔、停顿或写快一点，同步回放笔迹和生成的声音。</p>
+          <span class="card-detail"><span>6 个运笔挑战</span><span class="card-progress"></span></span>
+        </a>
+      </div>
+    </section>
+
+    <section id="choose" aria-labelledby="choose-title">
+      <div class="section-head">
+        <div>
+          <h2 id="choose-title">今天想玩哪一种？</h2>
+          <p>原有长版预计 75–100 分钟。可分几次玩，进度留在这台设备上。</p>
+        </div>
+        <p id="overall-progress" class="total-progress" hidden></p>
+      </div>
+      <div class="card-grid">
+        <a class="mode-card feature" href="cases.html" data-progress="cases" data-total="5">
+          <span class="card-type">找原帖</span>
+          <h3>墨迹侦探</h3>
+          <p>点选、放大，找出苏轼补写、点去和换列的痕迹。</p>
+          <span class="card-detail"><span>5 关 · 约 5 分钟</span><span class="card-progress"></span></span>
+        </a>
+        <a class="mode-card" href="studio.html#proof" data-progress="proof" data-total="6">
+          <span class="card-type">动手校对</span>
+          <h3>纸上校勘</h3>
+          <p>选中一处墨迹，决定补读、点去、重读还是接到前句。</p>
+          <span class="card-detail"><span>6 案 · 约 10 分钟</span><span class="card-progress"></span></span>
+        </a>
+        <a class="mode-card" href="studio.html#ordering" data-progress="ordering" data-total="12">
+          <span class="card-type">组句</span>
+          <h3>把散句接回原卷</h3>
+          <p>点选纸签，接好苏轼的诗、兰亭序文和一段晋人书信。</p>
+          <span class="card-detail"><span>12 组 · 约 15–20 分钟</span><span class="card-progress"></span></span>
+        </a>
+        <a class="mode-card" href="practice.html" data-progress="practice" data-total="8">
+          <span class="card-type">手写</span>
+          <h3>临写室</h3>
+          <p>看真迹字形，手写两遍，再比较和回放自己的笔迹。</p>
+          <span class="card-detail"><span>8 字 · 约 20–25 分钟</span><span class="card-progress"></span></span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="library-title">
+      <div class="section-head">
+        <div>
+          <h2 id="library-title">原卷细读</h2>
+          <p>任选一卷。每题都有一条原文线索，揭晓后可以回看片段。</p>
+        </div>
+      </div>
+      <div class="volume-grid">
+        <a class="volume" href="studio.html#hanshi-reading" data-progress="hanshi-reading" data-total="12">
+          <img src="assets/collection/hanshi-ending.webp" alt="" loading="lazy">
+          <div><h3>黄州寒食诗</h3><p>苏轼写的两首诗，黄庭坚写下的跋。</p><span class="card-detail"><span>12 题</span><span class="card-progress"></span></span></div>
+        </a>
+        <a class="volume" href="studio.html#lanting" data-progress="lanting" data-total="12">
+          <img src="assets/collection/lanting.webp" alt="" loading="lazy">
+          <div><h3>文徵明《兰亭叙》</h3><p>从曲水流觞读到一位明代书家的临本。</p><span class="card-detail"><span>12 题</span><span class="card-progress"></span></span></div>
+        </a>
+        <a class="volume" href="studio.html#shiqi" data-progress="shiqi" data-total="12">
+          <img src="assets/collection/shiqi.webp" alt="" loading="lazy">
+          <div><h3>王羲之《十七帖》</h3><p>在传世拓本里读问候、雪讯和远游。</p><span class="card-detail"><span>12 题</span><span class="card-progress"></span></span></div>
+        </a>
+      </div>
+      <p class="library-time">三卷共约 25–30 分钟</p>
+    </section>
+
+    <section class="exhibit-banner" aria-labelledby="exhibit-title">
+      <div>
+        <h2 id="exhibit-title">排一场自己的小展</h2>
+        <p>从馆藏图里选三件、定顺序、写题签，做一张竖版展页。</p>
+      </div>
+      <a class="button" href="exhibit.html">去排小展 →</a>
+    </section>
+
+    <footer>
+      <a href="studio.html#gallery">浏览授权原图和馆藏出处</a>
+    </footer>
+  </main>
+</body>
+</html>
