@@ -1,0 +1,3 @@
+# Preserve the source PDF payload across checkouts with Windows line endings.
+原始档/雁塔圣教序_原件分段/*.js binary
+*.csv whitespace=trailing-space,space-before-tab,cr-at-eol

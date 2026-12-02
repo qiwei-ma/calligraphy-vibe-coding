@@ -1,5 +1,6 @@
 """Build or verify the complete offline gallery. Requires Python 3.8+ and Node.js to build."""
 import argparse
+import csv
 import hashlib
 from io import BytesIO
 import json
@@ -50,12 +51,27 @@ def transfer(reader, writer=None):
             writer.write(block)
 
 
+def catalogue_files(core):
+    folder = ROOT / '馆藏图档'
+    with (folder / '图源清单.csv').open(encoding='utf-8-sig', newline='') as stream:
+        for row in csv.DictReader(stream):
+            for entry in [row['目录内路径'], *row['本机母档'].splitlines()]:
+                path = PurePosixPath(entry)
+                if path.is_absolute() or not path.parts or '..' in path.parts:
+                    raise ValueError('图源清单中的无效路径 ' + entry)
+                if core and path.parts[0] == '原始档':
+                    continue
+                if not (folder / path).is_file():
+                    raise FileNotFoundError('图源清单缺少文件 ' + entry)
+                yield '馆藏图档/' + str(path)
+
+
 def build(destination, core):
     command = ['node', str(TOOLS / 'runtime-files.cjs')]
     if core:
         command.append('--core')
     listing = subprocess.check_output(command, encoding='utf-8')
-    files = json.loads(listing)
+    files = set(json.loads(listing)) | set(catalogue_files(core))
     records = []
     with zipfile.ZipFile(destination, 'w', allowZip64=True) as archive:
         for name in sorted(files):

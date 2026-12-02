@@ -11,7 +11,7 @@ window.MuseumReaderData = (() => {
   "zhu": ["馆藏图档/原始档/祝允明草书诗帖_馆藏分段影像.pdf", "https://digitalarchive.npm.gov.tw/Collection/Detail/2516?dep=P", "国立故宫博物院，台北 · CC BY 4.0", 23, 18, {"1": "卷首《钟山》", "16": "卷末「枝山书」", "17": "卷端装裱", "18": "卷端装裱"}],
   "shen-ce": ["馆藏图档/原始档/神策军碑_shen-ce_01.pdf", "https://commons.wikimedia.org/wiki/File:唐_柳公权_神策军碑.pdf", "中国国家图书馆 · 存世上卷拓本 · Public Domain", 54, 54, {"1": "存世上册起首", "54": "存世上册末页"}],
   "yuan-an-bei": ["馆藏图档/原始档/袁安碑_yuan-an-bei_01.pdf", "https://digitalarchive.npm.gov.tw/Collection/Detail/34505?dep=P", "国立故宫博物院，台北 · CC BY 4.0", 4, 1, {}],
-  "yan-ta": ["馆藏图档/原始档/雁塔圣教序_yan-ta_01.pdf", "https://commons.wikimedia.org/wiki/File:NDL1184056_雁塔聖教序.pdf", "日本国立国会图书馆 · 1941年拓本影印册 · Public Domain", 97, 97, {"1": "书衣与题签", "2": "前衬页", "3": "拓册起首", "95": "拓册末开", "96": "后衬页", "97": "封底"}]
+  "yan-ta": ["馆藏图档/原始档/雁塔圣教序_原件分段/打开原件.html", "https://commons.wikimedia.org/wiki/File:NDL1184056_雁塔聖教序.pdf", "日本国立国会图书馆 · 1941年拓本影印册 · Public Domain", 97, 97, {"1": "书衣与题签", "2": "前衬页", "3": "拓册起首", "95": "拓册末开", "96": "后衬页", "97": "封底"}]
   };
   const pdf = {};
   for (const [id, [file, source, credit, pages, count, labels]] of Object.entries(pdfRecords)) {
@@ -21,6 +21,9 @@ window.MuseumReaderData = (() => {
     });
     pdf[id] = {title:"原档图版", file, source, credit, pages, frames, start:id === "yan-ta" ? 2 : 0};
   }
+  // The oversized scan opens from these local parts in a plain Git checkout and in the full ZIP.
+  pdf["yan-ta"].fileParts = ["01.js", "02.js"].map(name =>
+    pdf["yan-ta"].file.replace(/[^/]+$/, name));
   function shot(local, caption, key) { return {local:"馆藏图档/展览图/" + local + ".jpg", caption, key}; }
   const builtins = {
     shimen:[shot("石门颂_原石","刻面与石缝","cliff"),shot("石门颂_拓片","拓片","rubbing")],

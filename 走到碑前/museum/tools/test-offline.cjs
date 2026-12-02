@@ -1,8 +1,54 @@
 // The packager extracts a verified archive to an empty temporary directory before this browser check.
 const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const {createHash}=require("node:crypto");
 const path=require("node:path");
 const {pathToFileURL,fileURLToPath}=require("node:url");
 const {chromium}=require("playwright");
+
+async function checkYantaOriginal(page,url,present){
+  const pageNumber=49;
+  const expectedHash="8857bf8f7dde9e6e93651d11dadf9de06ae602cc7f0b1afffa439a85f5363aca";
+  await page.goto(url+"#read=yan-ta");
+  await page.locator("#archive-group").selectOption("pdf");
+  await page.locator("#archive-page").selectOption(String(pageNumber-1));
+  await page.waitForFunction(()=>!document.querySelector("#archive-viewer-image").hidden &&
+    document.querySelector("#archive-viewer-image").naturalWidth>0);
+  const link=page.locator("#archive-viewer-file");
+  if(!present){
+    assert.equal(await link.isVisible(),false);
+    assert.equal(await link.getAttribute("href"),null);
+    return;
+  }
+  await link.waitFor({state:"visible"});
+  const source=new URL(await link.getAttribute("href"),url);
+  assert.equal(source.protocol,"file:");
+  assert.equal(source.hash,"#page="+pageNumber);
+  const [original]=await Promise.all([page.context().waitForEvent("page"),link.click()]);
+  try {
+    let stream;
+    if(path.extname(fileURLToPath(source))===".pdf"){
+      // Earlier full archives shipped the original directly.
+      stream=fs.createReadStream(fileURLToPath(source));
+    }else{
+      await original.waitForURL(source.href);
+      const save=original.locator("#save");
+      await save.waitFor({state:"visible"});
+      const [download]=await Promise.all([original.waitForEvent("download"),save.click()]);
+      assert.equal(download.suggestedFilename(),"雁塔圣教序_yan-ta_01.pdf");
+      stream=await download.createReadStream();
+    }
+    const hash=createHash("sha256");
+    for await(const chunk of stream) hash.update(chunk);
+    assert.equal(hash.digest("hex"),expectedHash,"《雁塔圣教序》原件与本机母档不符");
+    // Check the actual page shown by Chrome's PDF viewer after it has parsed the document.
+    const isPDFViewer=frame=>frame.url().startsWith("chrome-extension://") && frame.url().endsWith("/index.html");
+    const viewer=original.frames().find(isPDFViewer) ||
+      await original.waitForEvent("framenavigated",isPDFViewer);
+    await viewer.waitForFunction(n=>document.querySelector("pdf-viewer")?.shadowRoot?.querySelector("#toolbar")?.pageNo===n,pageNumber);
+    console.log("《雁塔圣教序》原始 PDF 已核对 SHA-256，Chrome 显示第 "+pageNumber+" 页。");
+  } finally {await original.close();}
+}
 
 async function main(){
   const entry=path.resolve(process.argv[2]);
@@ -55,8 +101,11 @@ async function main(){
     if(sources.present){
       assert.ok(sources.href.includes(".pdf"));
       const file=fileURLToPath(new URL(sources.href,url));
-      assert.ok(require("node:fs").statSync(file).isFile(),"原始 PDF 不在离线包内");
+      assert.ok(fs.statSync(file).isFile(),"原始 PDF 不在离线包内");
     }else assert.equal(sources.href,null);
+    const manifest=path.join(base,"离线文件清单.json");
+    if(fs.existsSync(manifest)) assert.equal(sources.present,JSON.parse(fs.readFileSync(manifest,"utf8")).profile==="full");
+    await checkYantaOriginal(page,url,sources.present);
     assert.deepEqual(errors,[]);
     console.log("解压副本通过断网 Chrome 验收：大厅、宋展下一站、刷新恢复、高清卷面与卷尾切片。");
   } finally {await browser.close();}

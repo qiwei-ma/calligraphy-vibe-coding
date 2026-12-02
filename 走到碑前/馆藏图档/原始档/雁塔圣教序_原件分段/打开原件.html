@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雁塔圣教序 · 97 页原件</title>
+<style>
+  * { box-sizing: border-box }
+  [hidden] { display: none !important }
+  body { margin: 0; background: #f6f2e9; color: #282721; font-family: system-ui, sans-serif }
+  main { display: flex; height: 100vh; height: 100dvh; flex-direction: column }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.3rem; padding: .75rem 1.1rem; border-bottom: 1px solid #cfc6b5 }
+  h1 { font: 600 1.18rem/1.6 "Songti SC", SimSun, serif; margin: 0 }
+  p { margin: 0; color: #565246; font-size: .88rem }
+  a { color: #783c2d; text-underline-offset: .2em }
+  nav { display: flex; gap: 1rem; margin-left: auto; font-size: .9rem }
+  iframe { width: 100%; flex: 1; border: none }
+</style>
+<main>
+  <header>
+    <h1>雁塔圣教序</h1>
+    <p id="status" role="status">正在打开本机原件…</p>
+    <nav aria-label="原件操作">
+      <a id="save" download="雁塔圣教序_yan-ta_01.pdf" hidden>保存完整 PDF</a>
+      <a href="https://upload.wikimedia.org/wikipedia/commons/d/d8/NDL1184056_%E9%9B%81%E5%A1%94%E8%81%96%E6%95%99%E5%BA%8F.pdf">在线原件</a>
+    </nav>
+  </header>
+  <iframe id="reader" title="雁塔圣教序，97 页原件" hidden></iframe>
+  <noscript>离线阅读需要启用 JavaScript。也可点「在线原件」打开馆藏扫描。</noscript>
+</main>
+<script>
+  "use strict";
+  const parts = [
+    ["01.js", 56623104, "97c6cc3ff6a318ce2d5746cf7000bde01ba9f7d6a1955fc0807773510a1c20a2"],
+    ["02.js", 52380675, "d25f2952c809662edf5e1ede5250d8e588b6752ce0387fec5568f07e185fa3d5"]
+  ];
+  const statusText = document.getElementById("status");
+  const reader = document.getElementById("reader");
+  let pdfURL;
+
+  async function loadPart([name, expectedSize, sha256]) {
+    let blocks = [], decodeError;
+    window.museumPdfBlock = encoded => {
+      if (decodeError) return;
+      try {
+        const binary = atob(encoded);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        blocks.push(bytes);
+      } catch (error) { decodeError = error; }
+    };
+    const script = document.createElement("script");
+    try {
+      await new Promise((resolve, reject) => {
+        script.onload = resolve;
+        script.onerror = () => reject(new Error("无法读取 " + name));
+        script.src = name;
+        document.head.append(script);
+      });
+      if (decodeError) throw decodeError;
+      const part = new Blob(blocks);
+      blocks = [];
+      if (part.size !== expectedSize) throw new Error(name + " 长度不符");
+      if (window.crypto?.subtle) {
+        const hash = await crypto.subtle.digest("SHA-256", await part.arrayBuffer());
+        const hex = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
+        if (hex !== sha256) throw new Error(name + " 校验失败");
+      }
+      return part;
+    } finally {
+      delete window.museumPdfBlock;
+      script.remove();
+    }
+  }
+
+  function openAtPage() {
+    if (!pdfURL || navigator.pdfViewerEnabled === false) return;
+    const requested = Number(new URLSearchParams(location.hash.slice(1)).get("page"));
+    const page = Number.isInteger(requested) ? Math.min(97, Math.max(1, requested)) : 1;
+    reader.src = pdfURL + "#page=" + page;
+    reader.hidden = false;
+  }
+  window.addEventListener("hashchange", openAtPage);
+  (async () => {
+    const decoded = [];
+    for (const [index, part] of parts.entries()) {
+      statusText.textContent = "正在读取原件 " + (index + 1) + " / " + parts.length + "…";
+      decoded.push(await loadPart(part));
+    }
+    pdfURL = URL.createObjectURL(new Blob(decoded, {type: "application/pdf"}));
+    const save = document.getElementById("save");
+    save.href = pdfURL;
+    save.hidden = false;
+    statusText.textContent = navigator.pdfViewerEnabled === false
+      ? "共 97 页。点「保存完整 PDF」后打开。" : "日本国立国会图书馆藏　·　97 页";
+    openAtPage();
+  })().catch(error => {
+    statusText.textContent = error.message + "。请重新解压完整目录，或点「在线原件」。";
+  });
+</script>
+</html>
