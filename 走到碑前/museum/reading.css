@@ -1,0 +1,736 @@
+/* Shared palette for printed labels and the controls above the gallery glass. */
+:root {
+  --reading-paper: var(--paper);
+  --reading-ink: var(--ink);
+  --reading-muted: var(--soft);
+  --reading-rule: var(--rule);
+  --reading-seal: var(--seal);
+  --reading-serif: var(--serif);
+  --reading-overlay: rgb(248 251 241 / 95%);
+}
+
+/* Collection catalogue */
+#art-index {
+  min-inline-size: 0;
+  color: var(--reading-ink);
+  color-scheme: light;
+}
+#art-index :is(button, select, input):focus-visible,
+#museum-dialog :is(button, a):focus-visible,
+#archive-viewer :is(button, a):focus-visible {
+  outline: 2px solid var(--reading-seal);
+  outline-offset: 2px;
+}
+#art-index .mode {
+  gap: 1em;
+}
+#art-index .mode button {
+  flex: none;
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  color: var(--reading-muted);
+  background: none;
+  font-size: .84rem;
+}
+#art-index .mode [aria-pressed="true"] {
+  color: #315f55;
+  border-bottom-color: #759a85;
+}
+#art-index select, #art-index input {
+  color: var(--reading-ink);
+  border: 1px solid var(--reading-rule);
+  background: white;
+  border-radius: 2px;
+  line-height: 1.5;
+  font-size: .89rem;
+  min-height: 39px;
+}
+#art-index select {
+  padding: 6px 9px;
+}
+#catalogue-search {
+  position: relative;
+  align-items: baseline;
+  gap: 8px;
+}
+#art-index #work-search {
+  padding: 8px 10px 8px 30px;
+}
+#catalogue-search::before,
+#catalogue-search::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+#catalogue-search::before {
+  width: 9px;
+  height: 9px;
+  top: 12px;
+  left: 10px;
+  border: 1.3px solid var(--reading-muted);
+  border-radius: 50%;
+}
+#catalogue-search::after {
+  top: 23px;
+  left: 19px;
+  width: 7px;
+  border-top: 1.3px solid var(--reading-muted);
+  transform: rotate(48deg);
+}
+#art-index input::placeholder, #catalogue-count {
+  color: var(--reading-muted);
+}
+#catalogue-count {
+  font-size: .73rem;
+  font-variant-numeric: tabular-nums;
+}
+#art-index #exhibits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0;
+  margin-top: 16px;
+  padding-right: 3px;
+  overflow-y: auto;
+  max-height: min(52dvh, 36rem);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+#art-index .exhibit {
+  border: 0;
+  border-top: 1px solid var(--reading-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--reading-ink);
+  padding: 11px 2px 10px;
+  overflow-wrap: anywhere;
+}
+#art-index .exhibit strong {
+  font: 600 1.05rem/1.5 var(--reading-serif);
+  margin: 0;
+}
+#art-index .exhibit small {
+  display: block;
+  color: var(--reading-muted);
+  font-size: .75rem;
+  line-height: 1.65;
+}
+#art-index .exhibit[aria-pressed="true"] strong {
+  color: var(--reading-seal);
+}
+
+/* A plate and a colophon under the scene */
+.information {
+  color: var(--reading-ink);
+  background: #fdfdf7;
+  border: 1px solid var(--rule);
+  border-top: 0;
+  padding: clamp(15px, 2.5vw, 32px) clamp(14px, 2.6vw, 40px) 32px;
+}
+.information h2 {
+  font: 600 clamp(1.45rem, 2.6vw, 2.25rem)/1.25 var(--reading-serif);
+  letter-spacing: .015em;
+}
+#epoch, #credit, #caption {
+  color: var(--reading-muted);
+}
+#epoch {
+  font-size: .8rem;
+  line-height: 1.65;
+}
+#caption {
+  max-width: 60em;
+  margin: 12px 0 0;
+  color: #3f5c5a;
+  font-size: .94rem;
+  line-height: 1.85;
+}
+#credit {
+  margin-top: 13px;
+  max-width: 75em;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+#credit a, #museum-dialog a, #archive-viewer a {
+  color: inherit;
+  text-decoration-color: #93aca2;
+  text-underline-offset: .23em;
+  text-decoration-thickness: 1px;
+}
+#positions, #handscroll-controls, #stone-light-tools {
+  align-items: center;
+  color: var(--reading-ink);
+  background: var(--reading-paper);
+  border: 0;
+  border-bottom: 1px solid var(--reading-rule);
+  padding: 10px clamp(14px, 2.6vw, 40px);
+}
+#positions {
+  gap: 0 20px;
+}
+#positions button, #handscroll-controls button, #stone-light-tools button {
+  font-size: .84rem;
+  color: var(--reading-ink);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #93aca2;
+  border-radius: 0;
+  padding: 4px 0;
+  min-height: 32px;
+}
+#positions button[aria-pressed="true"] {
+  color: var(--reading-seal);
+  border-color: currentColor;
+}
+#handscroll-controls, #stone-light-tools {
+  gap: 5px 18px;
+  font-variant-numeric: tabular-nums;
+}
+#handscroll-controls label, #handscroll-value, #stone-light-tools strong {
+  color: var(--reading-muted);
+}
+#handscroll-length, #stone-light-tools input {
+  accent-color: #71998b;
+}
+#handscroll-controls button:disabled, #archive-viewer button:disabled {
+  color: #788982;
+  border-color: transparent;
+  cursor: default;
+}
+
+/* Modal catalogue records and image viewer */
+#museum-dialog, #archive-viewer {
+  color-scheme: light;
+  color: var(--reading-ink);
+  background: var(--reading-paper);
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  box-shadow: 0 8px 36px rgb(68 92 78 / 17%);
+  overscroll-behavior: contain;
+}
+#museum-dialog::backdrop, #archive-viewer::backdrop {
+  background: rgb(198 217 205 / 68%);
+}
+#museum-dialog {
+  width: min(555px, calc(100vw - 32px));
+  max-height: min(79dvh, 780px);
+  padding: 0 clamp(18px, 3vw, 34px) 26px;
+}
+#museum-dialog .dialog-head, #archive-viewer header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  background: var(--reading-paper);
+  border-bottom: 1px solid var(--reading-rule);
+  z-index: 1;
+}
+#museum-dialog .dialog-head {
+  padding: 18px 0 12px;
+}
+#museum-dialog h2, #archive-viewer h2 {
+  color: var(--reading-ink);
+  font: 600 clamp(1.3rem, 2.3vw, 1.75rem)/1.4 var(--reading-serif);
+  overflow-wrap: anywhere;
+}
+#museum-dialog h3 {
+  margin: 1.35em 0 .4em;
+  font: 600 1.18rem/1.5 var(--reading-serif);
+}
+#museum-dialog p, #museum-dialog li, #archive-viewer footer {
+  font-size: .91rem;
+  color: #405c5a;
+  line-height: 1.8;
+}
+#museum-dialog ul {
+  margin: 0;
+  padding-left: 1.15em;
+}
+#museum-dialog li {
+  margin: .62em 0;
+}
+#museum-dialog a, #archive-viewer a {
+  overflow-wrap: anywhere;
+}
+#museum-dialog .dialog-head button,
+#museum-map #map-close, #exhibit-card #close-card, #pocket-rubbing #close-rubbing {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font: 400 1.35rem/1 system-ui, sans-serif;
+  border: 0;
+  background: none;
+  border-radius: 0;
+  color: var(--reading-ink);
+}
+#museum-dialog-body .destination {
+  display: block;
+  width: 100%;
+  color: var(--reading-ink);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--reading-rule);
+  border-radius: 0;
+  padding: 15px 0 14px;
+}
+#museum-dialog-body .destination strong {
+  font: 600 1.12rem/1.5 var(--reading-serif);
+}
+#museum-dialog-body .destination small {
+  display: block;
+  color: var(--reading-muted);
+  font-size: .79rem;
+  line-height: 1.7;
+}
+#archive-viewer {
+  padding: 0;
+  max-height: 90dvh;
+}
+#archive-viewer header {
+  padding: 12px clamp(16px, 2.6vw, 30px);
+  flex-wrap: wrap;
+}
+#archive-viewer header > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#archive-viewer button {
+  color: var(--reading-ink);
+  border: 0;
+  border-bottom: 1px solid var(--reading-rule);
+  border-radius: 0;
+  padding: 5px 0;
+  font-size: .84rem;
+  background: none;
+}
+#archive-viewer footer {
+  padding: 14px clamp(16px, 2.6vw, 30px) 22px;
+}
+#archive-viewer footer p {
+  margin: 0 0 .55em;
+}
+#archive-viewer footer a + a {
+  margin-left: 1em;
+}
+
+/* The image floats within a silk mount while its caption remains on separate white paper. */
+#archive-viewer {
+  background: #f1f3e7;
+}
+#archive-viewer #archive-viewer-image {
+  max-width: calc(100% - clamp(22px, 5vw, 70px));
+  padding: clamp(7px, 1.25vw, 19px) clamp(11px, 2vw, 32px);
+  margin: clamp(15px, 2.5vw, 32px) auto;
+  border: 1px solid #b5ab8d;
+  background: var(--weave), #eee6cd;
+  box-shadow: 0 0 0 3px #fffdf0, 0 0 0 4px #ccc4aa;
+}
+#archive-viewer footer { background: var(--paper); border-top: 1px solid var(--rule); }
+#positions, #handscroll-controls, #stone-light-tools {
+  background: #f6faf3;
+  border-inline: 1px solid var(--rule);
+}
+#positions { border-top: 1px solid var(--rule); }
+#positions:not(:empty), #handscroll-controls:not([hidden]), #stone-light-tools:not([hidden]) { margin-top: 12px; }
+
+/* All screen furniture is light. The scene manages its own lighting. */
+#view { cursor:pointer; }
+.stage[data-look=locked] #view { cursor:none; }
+.stage:has(#inspection-controls:not([hidden])) #view { cursor:grab; }
+.stage:has(#inspection-controls:not([hidden])) #view:active { cursor:grabbing; }
+#museum-image-retry {
+  position:fixed;
+  z-index:80;
+  right:18px;
+  bottom:75px;
+  padding:9px 14px;
+  border:1px solid var(--edge);
+  border-radius:3px;
+  color:var(--ink);
+  background:var(--paper);
+  box-shadow:0 2px 8px rgb(48 76 62 / 14%);
+}
+.stage #look-toggle {
+  pointer-events: auto;
+  appearance: none;
+  flex: none;
+  border: 1px solid #a4bbaf;
+  border-radius: 2px;
+  padding: 3px 8px;
+  color: var(--ink);
+  background: #f5faef;
+  font: inherit;
+}
+.stage .stage-top:has(#look-toggle:not([hidden])) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#look-reticle {
+  position: absolute;
+  z-index: 3;
+  left: 50%; top: 50%;
+  width: 7px; height: 7px;
+  transform: translate(-50%,-50%);
+  border: 1px solid rgb(255 253 237 / 90%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(55 85 72 / 75%);
+  pointer-events: none;
+}
+.stage:not([data-look=locked]):not([data-look=follow]) #look-reticle { display:none; }
+#pocket-rubbing button {
+  min-height: 28px;
+  border: 1px solid var(--rule);
+  background: #edf5eb;
+  color: var(--ink);
+  border-radius: 2px;
+}
+/* Controls stay legible against both a white rubbing and a dark wall. */
+.stage-top {
+  top: 12px;
+  left: 12px;
+  padding: 5px 8px;
+  background: var(--reading-overlay);
+  border: 0;
+  border-radius: 0;
+  color: var(--reading-ink);
+  font-size: .73rem;
+  line-height: 1.5;
+}
+.stage-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.stage-bottom > div:has([hidden]) {
+  display: none;
+}
+.stage .walk-pad {
+  grid-template-columns: repeat(3, 32px);
+  gap: 3px;
+}
+.stage .walk-pad button, .stage .inspection-controls button,
+.stage .stage-bottom button,
+#scroll-overhead, #stone-walkthrough, #handscroll-handle {
+  color: var(--reading-ink);
+  background: var(--reading-overlay);
+  border: 1px solid #becac0;
+  border-radius: 2px;
+  box-shadow: none;
+  font-weight: 400;
+}
+.stage .walk-pad button {
+  height: 32px;
+  padding: 0;
+  font-size: 14px;
+}
+.stage .walk-pad button:active, .stage .inspection-controls button:active {
+  color: var(--reading-ink);
+  background: var(--reading-paper);
+}
+.stage .stage-bottom button {
+  margin: 0;
+  padding: 5px 9px;
+  font-size: .77rem;
+  line-height: 1.35;
+}
+.stage #message {
+  max-width: 27em;
+  color: var(--reading-ink);
+  background: var(--reading-overlay);
+  border-radius: 0;
+}
+#theme-markers {
+  z-index: 1;
+}
+.stage .museum-marker, .stage .scene-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  white-space: nowrap;
+  min-width: 0;
+  min-height: 0;
+  max-width: calc(100% - 14px);
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--reading-ink);
+  background: var(--reading-overlay);
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.5;
+  font-size: .75rem;
+}
+.stage .museum-marker.door {
+  font-size: .78rem;
+  padding: 5px 9px;
+  color: #275349;
+  background: #e4f2e8;
+  border-color: #97b5a7;
+}
+.stage .marker-pages {
+  margin-inline-start: .5em;
+  padding-inline-start: .5em;
+  border-inline-start: 1px solid #a6b9a9;
+  color: #405d52;
+  font-size: .68rem;
+}
+.stage .marker-letter {
+  border: 1px solid #a5bdad;
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  font-family: var(--reading-serif);
+}
+.stage .scene-marker[aria-pressed="true"] {
+  background: #f7eadc;
+  color: var(--reading-seal);
+}
+.stage .scene-match {
+  border-color: #fffdf6;
+  box-shadow: 0 0 0 2px var(--reading-seal);
+}
+.stage .scene-match.pulse {
+  animation-name: rubbing-point;
+}
+@keyframes rubbing-point {
+  from { box-shadow: 0 0 0 8px rgb(153 61 42 / 68%); }
+  to   { box-shadow: 0 0 0 2px var(--reading-seal); }
+}
+#scroll-overhead, #stone-walkthrough, #handscroll-handle {
+  font-size: .79rem;
+}
+#scroll-overhead {
+  padding: 7px 11px;
+}
+#handscroll-handle {
+  min-height: 33px;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 9px;
+}
+#exhibit-card, #pocket-rubbing {
+  color: var(--reading-ink);
+  background: var(--reading-paper);
+  border: 1px solid var(--reading-rule);
+  border-radius: 0;
+  box-shadow: 0 3px 12px rgb(45 64 53 / 13%);
+}
+#exhibit-card {
+  max-height: calc(100% - 112px);
+  overflow-y: auto;
+  padding: 9px 15px 13px;
+}
+#exhibit-card h3 {
+  font: 600 1.14rem/1.45 var(--reading-serif);
+}
+#exhibit-card p, #pocket-rubbing p {
+  line-height: 1.7;
+}
+#exhibit-card #card-scale {
+  color: var(--reading-muted);
+}
+#exhibit-card #see-original, #pocket-rubbing #rubbing-next {
+  color: var(--reading-ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--reading-ink);
+  border-radius: 0;
+  padding: 4px 0;
+  font-size: .82rem;
+}
+#pocket-rubbing img {
+  background: #eee9d8;
+}
+#pocket-rubbing .pocket-rubbing-heading strong {
+  font-family: var(--reading-serif);
+}
+
+/* The inset plan uses the same conventions as a printed floor plan. */
+#museum-map {
+  position: absolute;
+  z-index: 4;
+  width: clamp(205px, 28%, 340px);
+  top: 12px;
+  right: 12px;
+  padding: 6px 13px 10px;
+  color: var(--reading-ink);
+  background: var(--reading-paper);
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  box-shadow: 0 3px 12px rgb(45 64 53 / 13%);
+}
+#museum-map > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#museum-map strong {
+  font: 600 .97rem/1.5 var(--reading-serif);
+}
+#museum-map #map-key {
+  color: var(--reading-muted);
+  font-size: .71rem;
+}
+#plan-svg {
+  width: 100%;
+  height: clamp(132px, 20vh, 190px);
+  margin: 1px 0 5px;
+  display: block;
+  background: #eef4eb;
+}
+#plan-svg g[role="button"] rect, #plan-svg > rect:first-child {
+  fill: #dce9dc;
+  stroke: #647e70;
+  stroke-width: .7px;
+  vector-effect: non-scaling-stroke;
+}
+#plan-svg g[data-current="true"] rect {
+  fill: #acc7b8;
+}
+#plan-svg > rect[stroke="none"] {
+  fill: #9eb3a5;
+}
+#plan-svg > line {
+  stroke: #497267;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+#plan-svg > polyline {
+  stroke: #668d7a;
+}
+#plan-svg circle {
+  fill: #fffdf5;
+  stroke: #466258;
+}
+#plan-svg g[data-seen="true"] circle {
+  fill: #c6daca;
+}
+#plan-svg g[data-active="true"] circle {
+  fill: #f3decc;
+  stroke: var(--reading-seal);
+}
+#plan-svg g[data-optional="true"] circle {
+  fill: #dce9dc;
+}
+#plan-svg text {
+  fill: var(--reading-ink);
+}
+#plan-svg g[data-active="true"] text {
+  fill: var(--reading-seal);
+}
+#plan-svg path[data-scale] {
+  fill: var(--reading-seal);
+  stroke: #fffaf0;
+}
+#plan-svg [role="button"]:focus-visible {
+  outline: 1px solid var(--reading-seal);
+}
+@media (hover: hover) {
+  #art-index .exhibit:hover, #museum-dialog-body .destination:hover {
+    background: #eaf2e9;
+  }
+  #art-index .mode button:hover, #positions button:hover, #stone-light-tools button:hover,
+  #handscroll-controls button:not(:disabled):hover, #archive-viewer button:not(:disabled):hover,
+  #credit a:hover, #museum-dialog a:hover, #archive-viewer a:hover {
+    color: var(--reading-ink);
+    border-bottom-color: currentColor;
+    text-decoration-color: currentColor;
+  }
+  .stage .walk-pad button:hover, .stage .inspection-controls button:hover,
+  .stage .museum-marker:hover, .stage .scene-marker:hover {
+    color: var(--reading-ink);
+    background: var(--reading-paper);
+    filter: none;
+  }
+}
+@media (pointer: coarse) {
+  #art-index input, #art-index select {
+    font-size: 1rem;
+  }
+  .stage .walk-pad {
+    grid-template-columns: repeat(3, 43px);
+    gap: 3px;
+  }
+  .stage .walk-pad button {
+    height: 43px;
+    font-size: 17px;
+  }
+  .stage .museum-marker, .stage .scene-marker {
+    /* Enlarge the touch target without covering an adjacent work's lettering. */
+    isolation: isolate;
+  }
+  .stage .museum-marker::after, .stage .scene-marker::after {
+    content: "";
+    position: absolute;
+    inset: -7px -4px;
+  }
+  #museum-dialog .dialog-head button, #museum-map #map-close,
+  #exhibit-card #close-card, #pocket-rubbing #close-rubbing {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+  }
+  #positions button, #handscroll-controls button, #archive-viewer button,
+  #stone-light-tools button, .stage .inspection-controls button {
+    min-height: 40px;
+  }
+}
+@media (max-width: 600px) {
+  #art-index #exhibits {
+    max-height: min(45dvh, 24rem);
+  }
+  #art-index select {
+    min-width: 108px;
+  }
+  #museum-map {
+    width: min(260px, calc(100% - 20px));
+    right: 8px;
+    top: 8px;
+    padding: 4px 10px 8px;
+  }
+  #plan-svg {
+    height: clamp(100px, 19svh, 165px);
+  }
+  .stage .stage-top {
+    font-size: .68rem;
+    padding: 4px 6px;
+    top: 8px;
+    left: 8px;
+  }
+  .stage .walk-pad, .stage .stage-bottom {
+    bottom: 8px;
+  }
+  .stage .walk-pad {
+    left: 8px;
+  }
+  .stage .stage-bottom, .stage .inspection-controls {
+    right: 8px;
+  }
+  #exhibit-card {
+    top: 44px;
+    right: 8px;
+    max-width: 315px;
+  }
+  #stone-light-tools, #handscroll-controls {
+    gap: 2px 13px;
+  }
+  #handscroll-controls label {
+    flex-basis: auto;
+  }
+  #handscroll-length {
+    inline-size: clamp(100px, 37vw, 160px);
+  }
+}

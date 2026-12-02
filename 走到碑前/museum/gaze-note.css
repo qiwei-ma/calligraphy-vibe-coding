@@ -1,0 +1,39 @@
+.stage #gaze-note {
+  position: absolute;
+  z-index: 4;
+  box-sizing: border-box;
+  width: min(276px, calc(100% - 24px));
+  padding: 11px 14px 12px;
+  margin: 0;
+  border: 1px solid #c1c5b4;
+  border-inline-start: 2px solid #99543e;
+  border-radius: 2px;
+  background: #faf8ed;
+  color: #263e34;
+  box-shadow: 0 2px 8px #20281c22;
+  pointer-events: none;
+}
+#gaze-note[hidden] { display: none; }
+#gaze-note .gaze-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 10px; }
+#gaze-title { font: 600 18px/1.45 var(--serif); }
+#gaze-meta { font-size: 11px; line-height: 1.5; color: #647060; }
+#gaze-note #gaze-caption {
+  color: #374b40; margin: 4px 0 0;
+  font: 400 13px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;
+}
+.stage #gaze-note[data-narrow] { width: min(202px,calc(100% - 24px)); }
+.stage[data-gaze-shelf] {
+  --hud-bottom: calc(max(var(--hud-space),env(safe-area-inset-bottom)) + var(--gaze-shelf-height));
+}
+.stage[data-gaze-shelf] > #view { bottom: auto; height: calc(100% - var(--gaze-shelf-height)); }
+.stage[data-gaze-shelf] > .scene-markers { bottom: var(--gaze-shelf-height); }
+.stage[data-gaze-shelf] > #look-reticle { top: calc((100% - var(--gaze-shelf-height)) / 2); }
+.stage[data-gaze-shelf] #gaze-note {
+  inset: auto 0 0; width: 100%; border-width: 1px 0 0; border-radius: 0; box-shadow: none;
+  padding: 8px max(var(--hud-right),16px) max(9px,env(safe-area-inset-bottom)) max(var(--hud-left),16px);
+}
+@media(max-width:600px) {
+  .stage #gaze-note { width: min(248px,calc(100% - 20px)); padding: 9px 11px; }
+  #gaze-title { font-size: 16px; }
+  #gaze-note #gaze-caption { font-size: 12px; }
+}

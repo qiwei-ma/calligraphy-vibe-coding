@@ -1,0 +1,585 @@
+/* The gallery is the viewport. Interface elements occupy its edges. */
+:root {
+  --hud-space: clamp(12px, 1.8vw, 30px);
+  --hud-top: max(var(--hud-space), env(safe-area-inset-top));
+  --hud-right: max(var(--hud-space), env(safe-area-inset-right));
+  --hud-bottom: max(var(--hud-space), env(safe-area-inset-bottom));
+  --hud-left: max(var(--hud-space), env(safe-area-inset-left));
+  --hud-paper: #fbfaf0;
+  --hud-wash: #e1ebe2;
+  --hud-ink: #263f37;
+  --hud-muted: #52645a;
+  --hud-line: #bec5b7;
+  --hud-green: #dce8d9;
+  --hud-red: #9a402e;
+  --hud-shadow: 0 2px 9px rgb(24 33 23 / 18%);
+  --hud-radius: 4px;
+  --mini-size: clamp(189px, 15.45vw, 228px);
+  --mini-gap: 10px;
+  --tools-right: calc(var(--hud-right) + var(--mini-size) + var(--mini-gap));
+  --sheet-clearance: 68px;
+}
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body { background: #635744; }
+body .browser, body main, body[data-room] main {
+  display: block;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+body .stage, body[data-expanded] .stage {
+  position: fixed;
+  isolation: isolate;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  box-shadow: none;
+  background: #635744;
+  color: var(--hud-ink);
+}
+.stage::after { content: none; }
+.stage > #view { position: absolute; inset: 0; }
+#view:focus-visible { outline: 2px solid var(--hud-paper, #f5faef); outline-offset: -4px; }
+.stage :is(button, a):focus-visible { outline: 2px solid var(--hud-red); outline-offset: 2px; }
+.stage .masthead, .stage .game-nav, .stage .game-dock, .stage #game-menu,
+.stage .game-sheet, .stage #museum-map, .stage #exhibit-card, .stage #pocket-rubbing {
+  color: var(--hud-ink);
+  background: var(--hud-paper);
+  border: 1px solid var(--hud-line);
+  border-radius: var(--hud-radius);
+  box-shadow: var(--hud-shadow);
+}
+.stage .masthead, .stage .game-nav, .stage .game-dock, .stage #game-menu,
+.stage .game-sheet { position: absolute; z-index: 6; margin: 0; }
+.stage .masthead {
+  top: var(--hud-top);
+  left: var(--hud-left);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  max-width: calc(100% - var(--tools-right) - var(--hud-left) - 177px);
+  padding: 5px 13px 6px 14px;
+  border-inline-start: 3px solid var(--hud-red);
+}
+.stage .masthead .identity, .stage .masthead .room-strip {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+}
+.stage .masthead h1, .stage #lobby-link {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hud-ink);
+  font: 600 22px/1.25 "Kaiti SC", "STKaiti", var(--serif);
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.stage #location-name {
+  min-width: 0;
+  max-width: 21em;
+  margin: 0;
+  padding-left: 11px;
+  border-left: 1px solid #a6b2a4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--hud-ink);
+  font: 600 14px/1.4 var(--serif);
+  letter-spacing: .04em;
+}
+.stage #location-kind { font-size: 11px; color: var(--hud-muted); white-space: nowrap; }
+.stage .game-nav {
+  inset: var(--hud-top) var(--tools-right) auto auto;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 3px;
+}
+.stage > #plan-toggle {
+  appearance: none;
+  position: absolute; z-index: 7;
+  top: var(--hud-top); right: var(--hud-right);
+  display: block; box-sizing: border-box;
+  width: var(--mini-size); height: var(--mini-size);
+  padding: 0; margin: 0;
+  border: 1px solid #929a89; border-radius: 0;
+  background: #e0e4d7; color: var(--hud-ink);
+  box-shadow: 0 1px 3px #19251e22;
+  cursor: pointer; touch-action: manipulation;
+}
+#mini-map {
+  display: block; width: 100%; height: 100%;
+  overflow: hidden; pointer-events: none;
+}
+.stage > #plan-toggle::after {
+  content: ""; position: absolute; right: 5%; bottom: 5%;
+  width: 12px; height: 12px; color: #435e50;
+  background: linear-gradient(currentColor,currentColor) right top / 5px 1px,
+              linear-gradient(currentColor,currentColor) right top / 1px 5px,
+              linear-gradient(currentColor,currentColor) left bottom / 5px 1px,
+              linear-gradient(currentColor,currentColor) left bottom / 1px 5px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.stage > #plan-toggle[aria-expanded="true"] { border-color: var(--hud-ink); }
+@media (hover: hover) {
+  .stage > #plan-toggle:hover { border-color: #4e695b; }
+}
+.game-nav button, .game-dock button, #game-menu button, .sheet-head button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--hud-ink);
+  cursor: pointer;
+  font: 500 13px/1.35 "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.stage .game-nav button {
+  flex: none;
+  gap: 7px;
+  min-width: 37px;
+  min-height: 36px;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--hud-ink);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.stage .game-nav button svg, .game-dock button svg, #game-menu button svg {
+  flex: none; width: 18px; height: 18px; pointer-events: none;
+}
+.stage .game-nav button[aria-expanded="true"], .game-dock button[aria-expanded="true"] {
+  color: #244839; background: var(--hud-green);
+}
+.stage #game-menu {
+  inset: calc(var(--hud-top) + 51px) var(--tools-right) auto auto;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  min-width: 152px;
+  max-width: calc(100% - var(--hud-left) - var(--tools-right));
+  max-height: calc(100% - var(--hud-top) - var(--hud-bottom) - 53px);
+  padding: 5px;
+  overflow: auto;
+  z-index: 9;
+}
+.stage #game-menu button {
+  justify-content: flex-start;
+  min-height: 38px;
+  padding: 6px 10px;
+  margin: 0;
+  font-size: 13px;
+}
+#game-menu #view-expand { border: 0; background: transparent; }
+#game-menu #view-expand::before { content: none; }
+.stage .game-dock {
+  display: flex; align-items: stretch; gap: 2px;
+  right: var(--hud-right); bottom: var(--hud-bottom);
+  padding: 4px;
+}
+.game-dock button {
+  min-height: 40px;
+  padding: 5px 12px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.game-dock .dock-meta {
+  color: var(--hud-muted);
+  font: 500 11px/1.35 "PingFang SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.game-dock .dock-meta:empty { display: none; }
+#quick-next { background: var(--hud-green); color: #234237; }
+.stage .game-sheet {
+  inset: auto var(--hud-right) calc(var(--hud-bottom) + 58px) auto;
+  width: min(392px, calc(100% - var(--hud-left) - var(--hud-right)));
+  max-height: calc(100% - var(--hud-top) - var(--hud-bottom) - var(--mini-size) - var(--sheet-clearance));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #9ea89a var(--hud-paper);
+  padding: 0 18px 17px;
+  z-index: 8;
+}
+.game-sheet .sheet-head {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin: 0 0 11px; padding: 8px 0 6px;
+  color: var(--hud-muted);
+  background: var(--hud-paper);
+  border-bottom: 1px solid var(--hud-line);
+  font-size: 12px; line-height: 1.4;
+}
+.sheet-head :is(h2, h3, strong) {
+  margin: 0; color: var(--hud-muted);
+  font: 500 13px/1.4 "PingFang SC", sans-serif;
+}
+.sheet-head button { flex: none; width: 30px; height: 30px; padding: 0; font-size: 21px; }
+.sheet-head button svg { width: 16px; height: 16px; }
+.stage #tour-panel, body[data-room=hall] .stage #tour-panel {
+  display: flex; align-items: stretch; flex-direction: column;
+  margin: 0; padding: 0; background: none; border: 0; box-shadow: none;
+}
+.game-sheet #tour-kicker { margin: 2px 0 4px; color: var(--hud-red); font-size: 11px; }
+.game-sheet #tour-title, .game-sheet #work-title {
+  margin: 0; color: var(--hud-ink); font: 600 23px/1.4 var(--serif);
+}
+.game-sheet #tour-note, .game-sheet #caption {
+  margin: 8px 0 0; color: var(--hud-muted); font-size: 13px; line-height: 1.75;
+}
+.game-sheet #tour-actions, .game-sheet #station-works, .game-sheet #station-line,
+.game-sheet #positions { gap: 6px; }
+.game-sheet #positions { display: flex; flex-wrap: wrap; }
+.game-sheet #tour-actions, .game-sheet #station-line { margin: 13px 0 0; }
+.game-sheet #station-works { margin: 10px 0 0; }
+.game-sheet #tour-actions button, .game-sheet #station-works button,
+.game-sheet #positions button, .game-sheet #stone-light-tools button {
+  min-height: 33px; padding: 4px 9px; border: 1px solid #b9c3b6; border-radius: 3px;
+  background: #f1f3e9; color: var(--hud-ink); font-size: 12px; line-height: 1.5;
+  text-align: left; text-decoration: none;
+}
+.game-sheet #tour-actions .primary, .game-sheet #positions button[aria-pressed="true"] {
+  color: #234237; background: var(--hud-green); border-color: #97ad99;
+}
+.game-sheet #station-line button {
+  min-width: 31px; min-height: 32px; padding: 3px 7px; border: 1px solid var(--hud-line);
+  border-radius: 2px; color: var(--hud-muted); background: transparent; font-size: 12px;
+}
+.game-sheet #station-line button[data-active=true] {
+  color: var(--hud-red); border-color: #bd8b76; background: #f2e9db; box-shadow: none;
+}
+body[data-room=hall] .game-sheet #tour-actions { display: grid; grid-template-columns: 1fr; padding: 0; border: 0; background: none; gap: 5px; }
+body[data-room=hall] #tour-actions .route-entry {
+  grid-template-columns: 56px 1fr auto; grid-template-rows: auto auto; gap: 0 11px; align-items: center;
+  width: 100%; padding: 5px 9px 5px 5px; border: 1px solid var(--hud-line);
+}
+.game-sheet .route-entry::before { grid-area: 1 / 1 / 3 / 2; width: 53px; height: 38px; margin: 0; border: 1px solid var(--hud-line); outline: 0; }
+.game-sheet .route-entry strong { grid-area: 1 / 2; font-size: 15px; }
+.game-sheet .route-entry small { grid-area: 2 / 2; margin: 0; font-size: 11px; }
+.game-sheet .route-entry::after { content: "→"; grid-area: 1 / 3 / 3 / 4; }
+.game-sheet .information, .game-sheet #positions, .game-sheet #stone-light-tools { padding: 0; border: 0; background: none; }
+.game-sheet .exhibit-info { display: grid; gap: 4px; }
+.game-sheet #epoch, .game-sheet #credit { font-size: 12px; line-height: 1.65; }
+.game-sheet #positions:not(:empty), .game-sheet #stone-light-tools:not([hidden]) { margin: 12px 0; }
+.game-sheet #stone-light-tools { border-top: 1px solid var(--hud-line); padding-top: 10px; }
+.game-sheet #credit { margin: 8px 0 0; }
+.stage #museum-map {
+  inset: calc(var(--hud-top) + var(--mini-size) + var(--mini-gap)) var(--hud-right) auto auto; z-index: 8;
+  width: min(365px, calc(100% - var(--hud-left) - var(--hud-right)));
+  max-width: none; max-height: calc(100% - var(--hud-top) - var(--hud-bottom) - var(--mini-size) - var(--sheet-clearance));
+  overflow-y: auto;
+}
+.stage #plan-svg { height: clamp(140px, 31dvh, 300px); }
+.stage #pocket-rubbing {
+  right: var(--hud-right); bottom: calc(var(--hud-bottom) + 59px);
+  max-height: calc(100% - var(--hud-top) - var(--hud-bottom) - var(--mini-size) - var(--sheet-clearance));
+  overflow-y: auto;
+}
+#catalogue-drawer::backdrop, #museum-dialog::backdrop, #archive-viewer::backdrop { background: rgb(31 38 30 / 32%); }
+#catalogue-drawer { border-left: 1px solid #a0b09f; }
+#catalogue-drawer .lobby-feature:not([hidden]) {
+  display: grid; grid-template-columns: minmax(70px, .7fr) minmax(0, 1fr); gap: 14px;
+  align-items: center; margin: 14px 0; padding: 10px 0; border-block: 1px solid var(--hud-line);
+}
+#catalogue-drawer .lobby-feature .feature-label { margin: 0; }
+#catalogue-drawer .lobby-feature img { height: 85px; padding: 4px; }
+#catalogue-drawer .lobby-feature figcaption { margin-top: 4px; font-size: 10px; }
+#catalogue-drawer .lobby-feature h2 { font-size: 17px; }
+#catalogue-drawer .lobby-feature .feature-type, #catalogue-drawer .lobby-feature .feature-note { margin: 0 0 4px; font-size: 11px; }
+#catalogue-drawer #featured-exhibition { min-height: 29px; padding: 4px 9px; font-size: 12px; }
+.stage .walk-pad { z-index: 5; left: var(--hud-left); bottom: var(--hud-bottom); grid-template-columns: repeat(3, 33px); gap: 3px; }
+.stage .walk-pad button {
+  height: 33px; color: var(--hud-ink); background: #f8f8ebed; border: 1px solid #bdc3b6;
+  border-radius: var(--hud-radius); box-shadow: 0 1px 4px rgb(25 30 21 / 16%);
+}
+.stage .stage-top, .stage:has(.stone-walkthrough-launch:not([hidden])) .stage-top {
+  inset: auto auto var(--hud-bottom) calc(var(--hud-left) + 116px);
+  z-index: 5; max-width: min(440px, calc(100% - 455px));
+  padding: 4px 7px; color: #374d41; background: #faf9ede8;
+  border-radius: 3px; font-size: 11px; line-height: 1.5;
+}
+.stage .stage-top:empty { display: none; }
+.stage .stage-bottom { inset: auto auto calc(var(--hud-bottom) + 83px) var(--hud-left); z-index: 5; }
+.stage #stone-walkthrough {
+  inset: calc(var(--hud-top) + 56px) auto auto var(--hud-left); max-width: 170px;
+  color: var(--hud-ink); background: var(--hud-paper); min-height: 35px;
+}
+.stage #scroll-overhead { bottom: calc(var(--hud-bottom) + 62px); }
+.stage:has(#inspection-controls:not([hidden])) :is(.game-dock, .walk-pad) { display: none; }
+.stage:has(#inspection-controls:not([hidden])) .stage-top { left: var(--hud-left); bottom: calc(var(--hud-bottom) + 60px); }
+.stage .inspection-controls { z-index: 6; right: var(--hud-right); bottom: var(--hud-bottom); padding: 4px; background: var(--hud-paper); border-radius: 3px; }
+.stage .inspection-controls button { height: 35px; min-width: 32px; padding-inline: 8px; border: 0; background: var(--hud-wash); }
+.stage #handscroll-controls {
+  position: absolute; left: var(--hud-left); bottom: var(--hud-bottom); z-index: 5;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; max-width: calc(100% - 225px);
+  margin: 0; padding: 4px 10px; color: var(--hud-ink); background: var(--hud-paper);
+  border: 1px solid var(--hud-line); border-radius: var(--hud-radius);
+}
+.stage #handscroll-controls button { min-height: 34px; padding: 1px 2px; border: 0; font-size: 12px; }
+.stage #handscroll-controls :is(label, output) { font-size: 12px; }
+.stage #handscroll-length { width: clamp(80px, 13vw, 190px); }
+.stage #museum-image-retry { right: var(--hud-right); bottom: calc(var(--hud-bottom) + 58px); }
+@media (hover: hover) {
+  .stage .game-nav button:hover, .game-dock button:hover, .stage #game-menu button:hover,
+  .game-sheet button:hover, .sheet-head button:hover { color: var(--hud-ink); background: #e5ecdf; }
+}
+@media (max-width: 740px) {
+  :root { --hud-space: 11px; --mini-size: clamp(129px, 36vw, 153px); --mini-gap: 7px; }
+  #mini-player { transform: scale(1.2); }
+  .stage > #plan-toggle::after { width: 9px; height: 9px; }
+  .stage .masthead { max-width: calc(100% - var(--hud-left) - var(--tools-right) - 115px); min-height: 41px; padding: 4px 9px; gap: 6px; }
+  .stage #lobby-link, .stage .masthead h1 { font-size: 18px; letter-spacing: .04em; }
+  .stage #location-name { font-size: 12px; padding-left: 7px; }
+  .stage #location-kind { display: none; }
+  .stage .game-nav button { min-height: 34px; min-width: 34px; padding-inline: 6px; gap: 4px; font-size: 12px; }
+  .game-nav #menu-toggle > span:not([aria-hidden]) {
+    position: absolute; width: 1px; height: 1px; margin: -1px; clip-path: inset(50%); overflow: hidden;
+  }
+  .stage .stage-top, .stage:has(.stone-walkthrough-launch:not([hidden])) .stage-top {
+    inset: calc(var(--hud-top) + 49px) auto auto var(--hud-left);
+    max-width: calc(100% - var(--tools-right) - var(--hud-left)); font-size: 10px;
+  }
+  .stage #stone-walkthrough { inset: calc(var(--hud-top) + 79px) auto auto var(--hud-left); }
+  .game-dock button { min-height: 42px; padding-inline: 9px; gap: 4px; font-size: 13px; }
+  .stage .game-sheet { inset-block-end: calc(var(--hud-bottom) + 59px); padding-inline: 14px; }
+  .game-sheet #tour-title, .game-sheet #work-title { font-size: 20px; }
+  .stage:has(#inspection-controls:not([hidden])) .stage-top { inset: calc(var(--hud-top) + 49px) auto auto var(--hud-left); }
+  .stage #handscroll-controls { right: var(--hud-right); bottom: calc(var(--hud-bottom) + 53px); max-width: none; }
+}
+@media (pointer: coarse) {
+  .stage .walk-pad { grid-template-columns: repeat(3, 42px); gap: 3px; }
+  .stage .walk-pad button { height: 42px; }
+  .stage .game-nav button, .stage #game-menu button { min-height: 42px; }
+  .stage .game-sheet button, .sheet-head button { min-height: 37px; }
+  .stage .game-sheet, .stage #museum-map, .stage #exhibit-card { scroll-padding-bottom: 12px; }
+  .stage #game-menu { inset-block-start: calc(var(--hud-top) + 55px); }
+  .stage .stage-bottom { bottom: calc(var(--hud-bottom) + 95px); }
+}
+@media (max-width: 480px) {
+  :root { --sheet-clearance: 80px; }
+  .stage .masthead { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .stage .masthead .room-strip { width: 100%; }
+  .stage #location-name { font-size: 11px; border: 0; padding-left: 0; }
+  .stage .game-nav button { min-width: 38px; }
+  .stage .game-dock { gap: 1px; padding: 3px; }
+  .game-dock button { flex-direction: column; gap: 1px; min-width: 45px; padding: 4px 6px; font-size: 11px; line-height: 1.4; }
+  .game-dock .dock-meta { font-size: 10px; }
+  .stage .game-dock svg { width: 15px; height: 15px; }
+  .stage #handscroll-controls { justify-content: space-between; gap: 1px 7px; }
+  .stage #handscroll-controls label { font-size: 11px; }
+  .stage #handscroll-length { flex: 1; min-width: 70px; max-width: 160px; }
+  .stage #handscroll-controls button { min-height: 35px; }
+}
+@media (max-width: 370px) {
+  .stage .masthead { max-width: calc(100% - var(--hud-left) - var(--tools-right) - 82px); padding-inline: 6px; }
+  .stage #lobby-link, .stage .masthead h1 { font-size: 16px; }
+  .game-nav #catalogue-toggle > span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .stage .game-nav button { min-width: 34px; }
+}
+@media (max-width: 350px) {
+  :root { --hud-space: 7px; }
+  .stage .walk-pad { grid-template-columns: repeat(3, 38px); }
+  .stage .walk-pad button { height: 38px; }
+}
+@media (max-height: 510px) and (orientation:landscape) {
+  :root { --hud-space: 7px; --mini-size: clamp(108px, 31.5dvh, 141px); --mini-gap: 7px; }
+  .stage .walk-pad { grid-template-columns: repeat(3, 35px); }
+  .stage .walk-pad button { height: 35px; }
+  .stage #plan-svg { height: min(34dvh, 170px); }
+  .stage #handscroll-controls { left: var(--hud-left); right: auto; bottom: var(--hud-bottom); max-width: calc(100% - 170px); }
+}
+
+/* Six instrument marks, drawn with the same fine line as a printed floor plan. */
+.hud-icon {
+  display: inline-block; position: relative; flex: 0 0 18px; width: 18px; height: 18px;
+  color: inherit; pointer-events: none; font-style: normal;
+}
+.hud-icon::before, .hud-icon::after { position: absolute; box-sizing: border-box; }
+.icon-catalogue::before, .icon-catalogue::after {
+  content: ""; top: 3px; bottom: 3px; width: 8px; border: 1.4px solid currentColor;
+}
+.icon-catalogue::before { left: 1px; transform: skewY(8deg); border-radius: 1px 1px 0 2px; }
+.icon-catalogue::after { right: 1px; transform: skewY(-8deg); border-radius: 1px 1px 2px 0; }
+.icon-menu::before { content: ""; inset: 4px 2px auto; height: 1.5px; background: currentColor; box-shadow: 0 5px currentColor, 0 10px currentColor; }
+.icon-route::before {
+  content: ""; inset: 3px 1px; border: 1.5px solid currentColor; border-right: 0; border-radius: 8px 0 0 8px;
+  clip-path: polygon(0 0, 82% 0, 82% 30%, 40% 30%, 40% 70%, 82% 70%, 82% 100%, 0 100%);
+}
+.icon-route::after {
+  content: ""; top: 1px; right: 1px; width: 5px; height: 5px; border-radius: 50%;
+  background: currentColor; box-shadow: 0 12px currentColor;
+}
+.icon-work::before {
+  content: ""; inset: 2px 4px; border: 1.4px solid currentColor; border-radius: 1px;
+  background: linear-gradient(currentColor,currentColor) center 36% / 50% 1px no-repeat,
+              linear-gradient(currentColor,currentColor) center 65% / 50% 1px no-repeat;
+}
+.icon-work::after {
+  content: ""; inset: 1px 2px auto; height: 1.5px; background: currentColor; box-shadow: 0 14px currentColor;
+}
+.icon-step::before { content: ""; inset: 8px 2px auto 1px; height: 1.5px; background: currentColor; }
+.icon-step::after { content: ""; top: 4px; right: 2px; width: 9px; height: 9px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); }
+.stage > #travel-status:not(:empty) {
+  position: absolute; z-index: 4; top: var(--hud-top); left: 50%; transform: translateX(-50%);
+  max-width: min(27%, 320px); margin: 0; padding: 6px 10px;
+  color: var(--hud-ink); background: var(--hud-paper); border: 1px solid var(--hud-line);
+  border-radius: 3px; font-size: 12px; line-height: 1.5; text-align: center;
+}
+@media (max-width: 920px) {
+  .stage > #travel-status:not(:empty) { top: auto; bottom: calc(var(--hud-bottom) + 62px); left: auto; right: var(--hud-right); transform: none; max-width: 59%; }
+}
+@media (max-width: 480px) {
+  .game-dock .hud-icon { flex: 0 0 15px; height: 15px; transform: scale(.88); }
+  .stage .masthead .identity { max-width: 100%; }
+}
+
+.game-dock #work-toggle .dock-meta {
+  display: inline-block; max-width: 8em; overflow: hidden; text-overflow: ellipsis;
+}
+.game-dock #work-toggle .dock-meta:empty { display: none; }
+.stage:has(.game-sheet:not([hidden])) :is(#scroll-overhead, #stone-walkthrough) { visibility: hidden; }
+@media (max-width: 480px) {
+  .stage .game-dock { max-width: calc(100% - var(--hud-left) - var(--hud-right) - 135px); }
+  .game-dock #work-toggle { min-width: 42px; overflow: hidden; }
+  .game-dock #work-toggle .dock-meta { max-width: min(7em, 100%); }
+  .stage .stage-top, .stage:has(.stone-walkthrough-launch:not([hidden])) .stage-top,
+  .stage:has(#inspection-controls:not([hidden])) .stage-top { top: calc(var(--hud-top) + 56px); }
+  .stage #stone-walkthrough { top: calc(var(--hud-top) + 86px); }
+  .stage .game-sheet { bottom: calc(var(--hud-bottom) + 70px); }
+  .stage #scroll-overhead { bottom: calc(var(--hud-bottom) + 96px); }
+  .stage:has(.game-sheet:not([hidden])) .walk-pad { visibility: hidden; }
+  .stage #pocket-rubbing { bottom: calc(var(--hud-bottom) + 72px); }
+}
+@media (max-width: 350px) {
+  .stage .game-dock { max-width: calc(100% - var(--hud-left) - var(--hud-right) - 125px); }
+}
+
+/* Museum maps keep type upright. Only the pocket map's floor rotates. */
+#mini-labels text, #mini-location {
+  font: 600 9.5px/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+  paint-order: stroke fill; stroke: #faf8ea; stroke-width: 2.2px; stroke-linejoin: round;
+  fill: #284c41; pointer-events: none;
+}
+#mini-labels .mini-leader { fill: none; stroke: #788779; stroke-width: .65px; }
+#mini-labels [data-kind="exit"] text, #mini-labels [data-kind="door"] text { fill: #805738; }
+#mini-location { fill: #214238; font-weight: 750; font-size: 10.7px; stroke-width: 3px; }
+.stage #museum-map {
+  width: min(800px, calc(100% - var(--hud-left) - var(--hud-right)));
+  max-height: calc(100% - var(--hud-top) - var(--hud-bottom) - var(--mini-size) - 13px);
+  padding: 10px 16px 13px; box-shadow: 0 5px 22px #182a2345;
+}
+#museum-map .map-heading { display: flex; justify-content: space-between; align-items: center; gap: 7px; }
+#museum-map .map-heading h2 { margin: 0; font: 600 1.27rem/1.4 var(--serif); color: #284b40; }
+#museum-map #map-here { margin: 0 0 8px; font-size: 12px; line-height: 1.5; color: #774933; }
+#map-here::before { content: "▲"; display: inline-block; font-size: 9px; margin-right: 5px; transform: rotate(-25deg); }
+#museum-map #map-views { display: flex; gap: 4px; flex-wrap: wrap; }
+#map-views button, #museum-map #map-go {
+  min-height: 28px; padding: 3px 9px; background: transparent; border: 1px solid #c7cbbc;
+  color: #345449; border-radius: 3px; font-size: 12px;
+}
+#map-views button[aria-pressed=true], #museum-map #map-go:not(:disabled) { color: #254839; border-color: #97ae98; background: #e1eadc; }
+#museum-map #map-go:disabled { opacity: .48; }
+#map-figure { position: relative; margin: 9px 0 0; background: #f1f1e5; border: 1px solid #b9c2b2; }
+#museum-map #plan-svg {
+  width: 100%; height: 270px; margin: 0; display: block;
+  background: linear-gradient(#c9d2bf40 1px,transparent 1px),linear-gradient(90deg,#c9d2bf40 1px,transparent 1px),#f1f1e7;
+  background-size: 22px 22px;
+}
+#map-figure figcaption { display: flex; justify-content: space-between; align-items: center; padding: 3px 9px 4px; font: 600 11px/1.4 var(--serif); color: #516759; }
+#map-scale { display: flex; align-items: end; gap: 5px; }
+#map-scale::before { content: ""; display: block; width: var(--scale-length); height: 4px; border: solid #687e6c; border-width: 0 1px 1px; margin-bottom: 3px; }
+#museum-map #map-key { margin: 5px 0; font-size: 11px; color: #5b695d; }
+#museum-map .map-find { display: flex; justify-content: flex-start; gap: 6px; flex-wrap: nowrap; align-items: center; }
+#map-index-label { font-size: 12px; white-space: nowrap; color: #425b4d; }
+#museum-map #map-index { appearance: auto; width: auto; min-width: 0; flex: 1; font-size: 12px; margin: 0; min-height: 31px; border: 1px solid #b5c1b2; padding: 2px 4px; color: #354d40; background: #fffef3; }
+#museum-map #map-go { white-space: nowrap; }
+#plan-svg .atlas-region rect { stroke: none; }
+#plan-svg .atlas-room-name { fill: #27493d; font-weight: 620; letter-spacing: 0; font-family: var(--serif); }
+#plan-svg .atlas-corridor-name { fill: #805639; font-family: sans-serif; font-weight: 650; }
+#plan-svg .atlas-station circle { stroke: #8e623b; fill: #fff5df; stroke-width: 1.2px; }
+#plan-svg .atlas-station text { font: 700 10px sans-serif; fill: #5c4a32; }
+#plan-svg .atlas-station.branch circle { fill: #e4eee2; stroke: #63856e; stroke-dasharray: 2 1; }
+#plan-svg .atlas-station.current circle { fill: #92563e; stroke: #754935; }
+#plan-svg .atlas-station.current text { fill: #fffbef; }
+#plan-svg .atlas-callout text, #plan-svg .atlas-flag { paint-order: stroke fill; stroke: #faf8e9; stroke-width: 3.2px; stroke-linejoin: round; fill: #335448; font-weight: 550; }
+#plan-svg .atlas-callout.exit text { fill: #865a33; font-weight: 680; }
+#plan-svg circle.atlas-poi { fill: #527660; stroke: #fdf9e7; stroke-width: .85; }
+#plan-svg path.atlas-player { fill: #a1442f; stroke: #fffaf0; stroke-width: 1.7; }
+#plan-svg circle.atlas-selected { fill: none; stroke: #a04b34; stroke-width: 2; }
+#plan-svg .atlas-flag { font-size: 11.5px; fill: #963e28; }
+#plan-svg [role=button] { cursor: pointer; }
+#plan-svg [role=button]:hover text, #plan-svg [role=button]:focus-visible text { fill: #a34a31; }
+@media(max-width:650px) {
+  .stage #museum-map { padding: 7px 9px 10px; }
+  #museum-map .map-heading h2 { font-size: 17px; }
+  #map-views button { min-height: 29px; padding: 3px 6px; font-size: 11px; }
+  #mini-labels text, #mini-location { font-size: 10.6px; }
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .stage #museum-map { left: var(--hud-left); right: auto; top: var(--hud-top); width: min(740px,calc(100% - var(--hud-left) - var(--tools-right) - 10px)); max-height: calc(100% - var(--hud-top) - var(--hud-bottom)); }
+}
+#museum-map .map-heading { position: sticky; top: -8px; z-index: 2; margin: 0; padding: 0; border: 0; background: var(--hud-paper); }
+#plan-svg .atlas-corridor-name { paint-order: stroke fill; stroke: #f2ead7; stroke-width: 1.5px; stroke-linejoin: round; }
+#plan-svg .atlas-station[data-seen=true]:not(.current) circle { fill: #d7e4d4; stroke: #62816a; }
+@media(max-height:520px) and (orientation:landscape) {
+  .stage #museum-map:not([hidden]) {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(130px,24%); grid-template-rows: auto auto auto auto 1fr;
+    gap: 4px 10px; align-items: start; padding: 5px 9px;
+  }
+  #museum-map .map-heading { grid-row: 1; grid-column: 1 / -1; }
+  #museum-map #map-figure { grid-column: 1; grid-row: 2 / 6; margin: 0; }
+  #museum-map #map-here, #museum-map #map-views, #museum-map #map-key, #museum-map .map-find { grid-column: 2; margin: 0; }
+  #museum-map #map-key { align-self: start; }
+  #museum-map .map-find { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
+  #map-index-label { grid-column: 1/-1; }
+}
+#museum-map #map-key { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 9px; }
+#map-key [data-symbol] { display: inline-flex; gap: 3px; align-items: center; white-space: nowrap; }
+#map-key [data-symbol]::before { content: ""; display: inline-block; box-sizing: border-box; width: 9px; height: 8px; border: 1px solid #798a78; background: #d7e2d7; }
+#map-key [data-symbol=corridor]::before { background: #eee5ce; }
+#map-key [data-symbol=door]::before { height: 3px; border: 0; background: #c6a570; }
+#map-key [data-symbol=station]::before { border-radius: 50%; background: #fff1d9; border-color: #946444; }
+#map-key [data-symbol=piece]::before { width: 6px; height: 6px; border: 0; border-radius: 50%; background: #63826b; }
+#map-key [data-symbol=route]::before { border: 0; height: 0; border-top: 1px dashed #a07955; }
+#plan-svg circle.atlas-feature-dot { fill: #97764d; stroke: #fff8df; stroke-width: .85px; }
+#plan-svg .atlas-landmark text { font: 600 10px sans-serif; fill: #765239; paint-order: stroke fill; stroke: #f5f1e1; stroke-width: 2.4px; }
+
+.show-card .show-theme { color: var(--hud-ink); font-size: .88rem; line-height: 1.55; }
+
+#position-share {
+  width: min(29rem, calc(100vw - 2rem)); max-height: 86dvh; padding: 0;
+  color: var(--hud-ink); background: var(--reading-paper); border: 1px solid var(--reading-rule);
+}
+#position-share::backdrop { background: rgb(31 38 30 / 32%); }
+#position-share .dialog-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.9rem 1.15rem; border-bottom:1px solid var(--reading-rule); }
+#position-share h2 { font:600 1.3rem/1.4 var(--reading-serif); margin:0; }
+#position-share button { background:var(--reading-paper); color:var(--hud-ink); border:1px solid var(--reading-rule); padding:.4rem .7rem; }
+#position-share p { line-height:1.6; }
+.position-share-body { padding: 0 1.15rem 1.15rem; }
+#position-share-value { width: 100%; box-sizing: border-box; margin: .35rem 0 .8rem; padding: .55rem; font: inherit; }
+#position-share-status { font-size: .87rem; }
