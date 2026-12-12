@@ -128,6 +128,10 @@ def check(archive_path, browser):
         extracted = Path(folder)
         count = verify(archive_path, extracted)
         subprocess.run(['node', str(TOOLS/'test-offline.cjs'), str(extracted/ENTRY)], check=True)
+        # Older packages predate passage navigation and retain their original smoke test.
+        if 'museum/passage-comparison.js' in (extracted/ENTRY).read_text(encoding='utf-8'):
+            for script in ['catalogue-browser.cjs', 'passage-browser.cjs', 'passage-comparison-browser.cjs']:
+                subprocess.run(['node', str(ROOT/'tests'/script), str(extracted)], check=True)
         return count
 
 

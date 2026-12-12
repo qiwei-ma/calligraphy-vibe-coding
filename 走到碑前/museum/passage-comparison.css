@@ -1,0 +1,51 @@
+#passage-comparison {
+  width: min(870px, 95vw);
+  max-height: 94dvh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: clamp(14px, 2.2vw, 26px);
+  border: 1px solid #b9b3a2;
+  background: #f9f6ee;
+  color: #292e2a;
+}
+#passage-comparison::backdrop { background: rgb(30 30 23 / .64); }
+#passage-comparison header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#passage-comparison h2, #passage-comparison h3, #passage-line {
+  font-family: "Songti SC", "Noto Serif CJK SC", serif;
+}
+#passage-comparison h2 { margin: 0; font-size: clamp(1.18rem, 3vw, 1.46rem); }
+#passage-comparison button {
+  color: #30463c; background: transparent; border: 1px solid #b2b5a7;
+  border-radius: 3px; padding: 6px 12px; font: inherit; cursor: pointer;
+}
+#passage-comparison button:focus-visible { outline: 2px solid #93462e; outline-offset: 2px; }
+#passage-line { margin: 13px 0 3px; font-size: 1.16rem; }
+.passage-hint { margin: 0; font-size: .85rem; color: #575a50; }
+#passage-plates { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 12px 0 0; }
+#passage-plates figure { min-width: 0; margin: 0; text-align: center; border-top: 1px solid #cdc8b9; }
+#passage-plates h3 { margin: 8px 0; font-size: 1rem; }
+.passage-paper {
+  position: relative; overflow: hidden; margin: 0 auto;
+  width: min(100%, calc(58dvh * var(--paper-ratio)));
+  aspect-ratio: var(--paper-ratio); background: #e6e2d4;
+  border-top: 5px solid #e6e2d4; box-sizing: content-box;
+}
+.passage-paper::after {
+  content: ""; position: absolute; left: var(--column); top: 0;
+  transform: translateX(-50%); border-top: 6px solid #a6402b;
+  border-right: 4px solid transparent; border-left: 4px solid transparent;
+}
+.passage-paper img { display: block; position: absolute; max-width: none; max-height: none; pointer-events: none; }
+#passage-plates figcaption { margin-top: 6px; font-size: .74rem; line-height: 1.45; }
+#passage-plates figcaption a { color: #4b5c51; text-underline-offset: .18em; }
+.passage-switch, #passage-comparison [hidden] { display: none; }
+@media (max-width:620px) {
+  #passage-plates { grid-template-columns: 1fr; margin-top: 6px; }
+  .passage-switch { display: flex; gap: 6px; margin-top: 9px; }
+  #passage-comparison .passage-switch button[aria-pressed="true"] { background: #e4eade; border-color: #587364; }
+  #passage-comparison[data-selected="lanting-shenlong"] [data-work="lanting-dingwu"],
+  #passage-comparison[data-selected="lanting-dingwu"] [data-work="lanting-shenlong"] { display: none; }
+}
+@media (max-height:540px) {
+  .passage-paper { width: min(100%, calc(74dvh * var(--paper-ratio))); }
+}

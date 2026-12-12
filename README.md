@@ -23,6 +23,7 @@
 | --- | --- |
 | 验证馆藏数据、布局、寻路与导航兼容性 | `npm test` |
 | 验证浏览器交互、触屏、头显模拟与 WebGL 恢复 | 安装开发依赖 `npm install`，指定 `CHROME_PATH` 为本机 Chrome 可执行文件后运行 `npm run test:browser` |
+| 测量首次进唐展和转身时的帧间隔 | 使用同一 Chrome 环境运行 `npm run test:performance`。测试分别记录导览步行、进门见到碑面、进入三米读距与原图绘制的时间，并输出行走和转身的 P95 帧间隔及超过 50 ms 的次数。手机视口使用桌面 Chrome 模拟。 |
 | 从干净源码生成核心离线包 | `python3 museum/tools/offline.py ../走到碑前-核心版.zip --core` |
 | 从仓库生成含全部馆藏图档的完整离线包 | `python3 museum/tools/offline.py ../走到碑前-离线版.zip` |
 | 解包、校验哈希并断网验收 | `python3 museum/tools/offline.py ../走到碑前-离线版.zip --verify --browser` |

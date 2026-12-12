@@ -266,7 +266,8 @@ window.MuseumVisit = function createMuseumVisit(world, catalog, originals) {
     if(!item) return;
     const arrive=()=>{
       routeLevel="place";
-      const st=itemsFor(p.roomId).find(s=>s.placements.some(q=>q.id===p.id));
+      const stops=itemsFor(p.roomId), current=stops[cursors[p.roomId]];
+      const st=current?.placements.includes(p) ? current : stops.find(s=>s.placements.includes(p));
       if(st) cursors[p.roomId]=st.index;
       choose(item);repaintPanel();save();
     };
@@ -277,6 +278,21 @@ window.MuseumVisit = function createMuseumVisit(world, catalog, originals) {
     const sorted=[...all].sort((a,b)=>Number(b.roomId===roomId)-Number(a.roomId===roomId));
     const dests=sorted.map(p=>destination(roomTitle(p.roomId),p.studyLabel || itemsFor(p.roomId).find(s=>s.placements.some(q=>q.id===p.id))?.title || "邻展 · "+item.title,()=>toPlace(p)));
     dialog("《"+item.title+"》的展位",dests);
+  }
+  function deskFor(workId) {
+    const desks=(byWork.get(workId) || []).filter(p=>p.scroll?.fixed);
+    return desks.find(p=>p.roomId===roomId && p.id===selected?.placementId) ||
+      desks.find(p=>p.roomId===roomId) || desks.find(p=>shows.get(p.roomId)?.group==="书家") || desks[0];
+  }
+  function passageStop(p,focus) {
+    const anchor=MuseumNavigation.passageAnchor(p?.scroll,focus);
+    if(!anchor) return null;
+    return atFloor(anchor.x,anchor.z) ? anchor : {...p.stand,lookAt:anchor.lookAt};
+  }
+  function goToPassage(workId,focus) {
+    const p=deskFor(workId), stop=passageStop(p,focus);
+    if(!stop) return;
+    go(stop,works.get(workId).title,()=>toPlace(p,false));
   }
   function showTab(showsVisible) {
     get("show-index").hidden=!showsVisible;get("art-index").hidden=showsVisible;
@@ -763,13 +779,9 @@ window.MuseumVisit = function createMuseumVisit(world, catalog, originals) {
     const stationView=st && (!p || (st.placements[0]===p && p.stationIndex!==st.index));
     const anchor=stationView ? st : actual?.stand || room.entry;
     camera=hasPose ? {...saved.pose,y:eyeHeight} : room.id==="hall" ? {...world.start} : stopPose(anchor);
-    if(!hasPose && item?.scroll?.fixed && route.read===item.id && Number.isFinite(route.u)) {
-      const mount=item.scroll,roll=mount.rolls[(route.roll || 1)-1];
-      if(roll) {
-        const x=mount.x+roll.offset-roll.length/2+(roll.scale.imageOffset ?? 0)+route.u*(roll.scale.imageWidth ?? roll.length);
-        const z=mount.z+mount.caseDepth/2+.65;
-        if(atFloor(x,z))camera=stopPose({x,z,lookAt:[x,mount.y,mount.z]});
-      }
+    if(!hasPose && item && route.read===item.id) {
+      const stop=passageStop(actual,route);
+      if(stop)camera=stopPose(stop);
     }
     syncRoom();
     routeLevel=hasPose && saved.selection?.level || (p?"place":st?"stop":"show");
@@ -788,6 +800,7 @@ window.MuseumVisit = function createMuseumVisit(world, catalog, originals) {
     repaintPanel();render();save();
   }
   return {snapshot,routeForScene,restoreRoute,focusPlacement(){routeLevel="place";},start,tick,project,projectGaze,caption,shortMetadata,metadata,record,slideCaption,recoverScroll,locate,exhibitionPlacement,toPlace,visit,selectStation,interrupt,blocked,
+    goToPassage,hasDesk:workId=>Boolean(deskFor(workId)),
     nextWork(){
       const local=world.rooms[roomId]?.placements || [];
       if(!local.length) return;

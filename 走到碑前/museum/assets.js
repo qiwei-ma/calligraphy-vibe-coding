@@ -151,7 +151,7 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
       if (mips) gl.generateMipmap(gl.TEXTURE_2D);
-      resident.set(key,{texture,bytes,used:frame});
+      resident.set(key,{key,texture,bytes,used:frame});
       gpuBytes += bytes;
       if (key === "cliff" && !stoneReady) {
         hooks.stone(original);
@@ -277,7 +277,7 @@
       const tile = candidates.get(face);
       const preview = key+"-preview";
       const main = (wanted.has(key) && resident.get(key)) || resident.get(preview) || resident.get(key);
-      return {main:main?.texture, detail:tile && resident.get(tile.key)?.texture, uv:tile?.tile};
+      return {main:main?.texture, key:main?.key, detail:tile && resident.get(tile.key)?.texture, uv:tile?.tile};
     }
 
     function stats(imageKey) {

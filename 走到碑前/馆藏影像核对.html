@@ -103,6 +103,21 @@
 <tr data-scope="册中选叶" data-alias=""><td><a href="Walk_into_the_Calligraphy_Gallery.html#read=zhao-mengfu-qianziwen">行草千字文</a><small>元 · 草书</small></td><td><b>册中选叶</b><small>《行草千字文》正文第一幅原纸。</small></td><td>馆方图版 17 幅<br>展位及资料图 2 幅</td><td><a href="https://digitalarchive.npm.gov.tw/Collection/Detail/593?dep=P" target="_blank" rel="noopener">作品出处</a><br><a href="https://digitalarchive.npm.gov.tw/Integrate/GetJson?cid=593&amp;dept=P&amp;imageName=" target="_blank" rel="noopener">馆方清单</a></td></tr>
 <tr data-scope="小草千文正文起首" data-alias=""><td><a href="Walk_into_the_Calligraphy_Gallery.html#read=huaisu-xiaocao">小草千字文</a><small>唐 · 草书</small></td><td><b>小草千文正文起首</b><small>《经训堂法帖》第二册所收怀素小草千文。展屏由“天地玄黄”起，馆方图版第24至32图可接读本帖，第32图另见纪年款。</small></td><td>馆方同册图版 36 幅<br>展位及资料图 2 幅</td><td><a href="https://digitalarchive.npm.gov.tw/Collection/Detail/27408?dep=P" target="_blank" rel="noopener">作品出处</a><br><a href="https://digitalarchive.npm.gov.tw/Integrate/GetJson?cid=27408&amp;dept=P&amp;imageName=" target="_blank" rel="noopener">馆方清单</a></td></tr>
 <tr data-scope="手卷平展" data-alias=""><td><a href="Walk_into_the_Calligraphy_Gallery.html#work=huang-tingjian-libai-shi">草书李白忆旧游诗</a><small>北宋 · 草书</small></td><td><b>手卷平展</b><small>馆方15张分拍相接，依序可见隔水、现存诗文及卷后题记。原卷开头缺八十字，所缺文字未补。<br>卷面展长约 6.60 米</small></td><td>沿案从右向左走读，可就地俯看</td><td><a href="https://digitalarchive.npm.gov.tw/Collection/Detail/13913?dep=P" target="_blank" rel="noopener">作品出处</a><br><a href="https://digitalarchive.npm.gov.tw/Integrate/GetJson?cid=13913&amp;dept=P&amp;imageName=" target="_blank" rel="noopener">馆方清单</a></td></tr>
-<tr data-scope="章草刻帖正文起首" data-alias=""><td><a href="Walk_into_the_Calligraphy_Gallery.html#read=huangxiang-jijiuzhang">急就章</a><small>三国吴 · 草书</small></td><td><b>章草刻帖正文起首</b><small>《垂裕阁法帖》第一册选开。右叶仍为前帖，左叶从“吴皇象书”及“急就奇觚与众异”起。第15至31图可接读本帖，正文止于“长乐无极老复丁”。</small></td><td>馆方同册图版 32 幅<br>展位及资料图 2 幅</td><td><a href="https://digitalarchive.npm.gov.tw/Collection/Detail/29982?dep=P" target="_blank" rel="noopener">作品出处</a><br><a href="https://digitalarchive.npm.gov.tw/Integrate/GetJson?cid=29982&amp;dept=P&amp;imageName=" target="_blank" rel="noopener">馆方清单</a></td></tr></tbody></table></main><script>
-const query=document.getElementById('q'),scope=document.getElementById('scope'),matches=document.getElementById('matches');function filterRows(){let n=0;for(const row of document.querySelectorAll('tbody tr')){row.hidden=Boolean(scope.value&&row.dataset.scope!==scope.value)||!(row.textContent+row.dataset.alias).includes(query.value.trim());if(!row.hidden)n++}matches.textContent=n+' 件'}query.oninput=scope.onchange=filterRows;
+<tr data-scope="章草刻帖正文起首" data-alias=""><td><a href="Walk_into_the_Calligraphy_Gallery.html#read=huangxiang-jijiuzhang">急就章</a><small>三国吴 · 草书</small></td><td><b>章草刻帖正文起首</b><small>《垂裕阁法帖》第一册选开。右叶仍为前帖，左叶从“吴皇象书”及“急就奇觚与众异”起。第15至31图可接读本帖，正文止于“长乐无极老复丁”。</small></td><td>馆方同册图版 32 幅<br>展位及资料图 2 幅</td><td><a href="https://digitalarchive.npm.gov.tw/Collection/Detail/29982?dep=P" target="_blank" rel="noopener">作品出处</a><br><a href="https://digitalarchive.npm.gov.tw/Integrate/GetJson?cid=29982&amp;dept=P&amp;imageName=" target="_blank" rel="noopener">馆方清单</a></td></tr></tbody></table></main><script src="museum/search.js"></script><script>
+const query = document.getElementById("q"), scope = document.getElementById("scope");
+const rows = Array.from(document.querySelectorAll("tbody tr"), row => {
+  const position = new URLSearchParams(row.querySelector("td a").hash.slice(1));
+  const id = position.get("read") || position.get("work");
+  return {row, text: MuseumSearch.indexText(id, [row.textContent, row.dataset.alias])};
+});
+function filterRows() {
+  const terms = MuseumSearch.terms(query.value);
+  let count = 0;
+  for (const {row, text} of rows) {
+    row.hidden = Boolean(scope.value && row.dataset.scope !== scope.value) || !MuseumSearch.matches(text, terms);
+    if (!row.hidden) count++;
+  }
+  document.getElementById("matches").textContent = count + " 件";
+}
+query.oninput = scope.onchange = filterRows;
 </script></html>

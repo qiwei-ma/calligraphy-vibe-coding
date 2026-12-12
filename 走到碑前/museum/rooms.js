@@ -676,7 +676,9 @@
       }
       for(const st of stationList) {
         const pl=st.placements[0];
-        Object.assign(st,pl.kind==="stele"&&pl.stationIndex===st.index&&st.placements.length===1?pl.stand:safeStand(r,st));
+        const passage = st.passage && MuseumNavigation.passageAnchor(pl.scroll, st.passage);
+        const anchor = passage || st;
+        Object.assign(st,pl.kind==="stele"&&pl.stationIndex===st.index&&st.placements.length===1?pl.stand:safeStand(r,anchor));
       }
       const first=stationList[0];
       if(first)r.entry.lookAt=first.placements[0].lookAt;

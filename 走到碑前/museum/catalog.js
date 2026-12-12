@@ -11,6 +11,10 @@
     return { ...stop(id, title, works, note, action), optional: true, after };
   }
 
+  // In the stitched 13,933 px scan, plate PAE begins at x=9,250.
+  // At x=10,170 the seals and small inscription separate the two hands.
+  const chibiJoin = {label: '补书与苏书交接处', roll: 1, u: 10170 / 13933};
+
   const shows = [
     {
       id: 'timeline', group: '年代', title: '从金石到纸墨', style: 'timeline', minutes: 15,
@@ -266,7 +270,7 @@
         stop('hanshi', '同一卷上的两位书家', 'hanshi', '从苏轼正文向左读到黄庭坚以“东坡此诗似李太白”起的题跋。留意转入题跋时字的大小如何改变。', '沿卷越过两人交接处'),
         stop('songfeng', '黄庭坚与米芾', 'songfeng shusu', '两张长卷相邻，站在中间转头看行势，再靠近比较绫本与纸本的底色。', '原地对读两卷'),
         stop('dong-songmasters', '董其昌如何读宋人', 'dong-songmasters', '董其昌自题节临苏、黄、米、蔡。现图是临苏段：找“圣主忧民未解颜”开头，回望寒食帖。', '从页首回看苏书'),
-        branch('dong-songmasters', 'su-qianchibi', '前赤壁赋 · 明人补卷首', 'su-qianchibi', '馆方指出起首三十六字为文徵明所补。本机选图到“诵明月之诗”，用来观察后人怎样补入宋卷。', '细读图端标明的范围')
+        {...branch('dong-songmasters', 'su-qianchibi', '前赤壁赋 · 两人接笔处', 'su-qianchibi', '在“誦明月之詩”旁找一列小字。隔着印记，两边的大字有哪里写得不一样？', '沿案向左还能读到赋末和卷后题记。'), passage: chibiJoin}
       ]
     },
     {
@@ -415,7 +419,7 @@
     zhengzuo: { version: '墨拓本', roles: { 原书: '颜真卿' }, text: '书者颜真卿，现展墨拓纸面宽114.5、高82.5厘米。', source: npm(15189) },
     liuzhongshi: { version: '纸本行草书札', roles: { 书者: '颜真卿' }, scope: '书札本幅一开及边绫', text: '台北故宫著录颜真卿《刘中使帖》。展屏可从右首“近闻刘中使”读到左末“足慰也”。全册的题签、题跋和附页可另翻阅。', source: npm(20640) },
     'dong-songmasters': { version: '董其昌节临本', original: '明', roles: { 临书: '董其昌', 所临书家: '苏轼、黄庭坚、米芾、蔡襄' }, text: '全卷节临苏、黄、米、蔡，馆方著录行楷。沿卷由“圣主忧民未解颜”起的临苏段向左展读。', source: npm(2685) },
-    'su-qianchibi': { version: '明人补书卷首的宋卷', original: '北宋苏轼', roles: { 正文: '苏轼', 补书: '明文徵明' }, scope: '明补卷首与苏轼书迹连续展读', text: '馆方注明起首三十六字文徵明补书。读过“诵明月之诗”，沿纸面向左可见项元汴小字说明与苏轼正文。', source: npm(882) },
+    'su-qianchibi': { version: '明人补书卷首的宋卷', original: '北宋苏轼', roles: { 正文: '苏轼', 补书: '明文徵明' }, passage: chibiJoin, scope: '明补卷首与苏轼书迹连续展读', text: '卷首三十六字由文徵明补写。“誦明月之詩”在补纸上，旁有项元汴的小字说明。向左看过钤印，可见苏轼原书；继续向左，赋末、自识和卷后题记也保存在卷面上。', source: npm(882) },
     'huaisu-zixutie': { version: '台北故宫故书000381本', scope: '从卷首向左展读', text: '从“怀素家长沙”起向左读，右隔水与朱印位于起首。采用故书000381这一馆藏号。', source: npm(14890) },
     'huaisu-xiaocao': { version: '《经训堂法帖》刻帖本', scope: '正文起首一页', text: '同册先收其他书作。展屏由本帖“天地玄黄”起，馆方第24至32图是小草千文正文，可翻至卷末的纪年款。', source: npm(27408) },
     'huangxiang-jijiuzhang': { version: '《垂裕阁法帖》刻帖拓页', roles: { 传统归属: '皇象' }, text: '《垂裕阁法帖》第一册第15图左叶题“吴皇象书”，接第一章“急就奇觚与众异”；正文可续读至第31图。右叶仍是前帖。', source: npm(29982) },

@@ -168,12 +168,14 @@ window.MuseumReader = (() => {
     }
   });
   function open(work, fromInventory=false, focus=null) {
+    MuseumPassageComparison.setWork(work.id);
     item=work;series=groupForItem(work);
     const names=Object.keys(series);
     const rolls=rollsFor(work);
     if(!names.length && !rolls.length) return;
     get("archive-viewer-title").textContent=work.title;
     get("archive-locate").hidden=!fromInventory;
+    get("archive-go-to-passage").hidden=!rolls.length || !museum.hasDesk(work.id);
     if(!dialog.open) dialog.showModal();
     rollChoice.replaceChildren(...rolls.map((r,i)=>new Option(r.title,String(i))));
     rollChoice.hidden=rolls.length<2;
@@ -221,6 +223,12 @@ window.MuseumReader = (() => {
   pageMenu.addEventListener("change",()=>{index=Number(pageMenu.value);showPage();});
   prev.addEventListener("click",()=>step(-1)); next.addEventListener("click",()=>step(1));
   get("archive-body").addEventListener("click",()=>{index=series[current].start || 0;showPage();});
+  get("archive-go-to-passage").addEventListener("click",()=>{
+    const focus=state();
+    if(!focus?.roll) return;
+    window.museumNavigation.afterReaderClose(()=>museum.goToPassage(focus.work,focus));
+    dialog.close();
+  });
   get("archive-locate").addEventListener("click",()=>{const work=item;window.museumNavigation.afterReaderClose(()=>museum.locate(work));dialog.close();});
   zoom.addEventListener("click",()=>{if(rollView.active) rollView.toggleOverview();else toggleSize(!enlarged);});
   get("archive-viewer-close").addEventListener("click",()=>dialog.close());

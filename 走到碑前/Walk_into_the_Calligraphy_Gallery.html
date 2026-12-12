@@ -254,6 +254,7 @@ canvas:active { cursor: grabbing; }
 <link rel="stylesheet" href="museum/museum.css">
 <link rel="stylesheet" href="museum/reading.css">
 <link rel="stylesheet" href="museum/reader.css">
+<link rel="stylesheet" href="museum/passage-comparison.css">
 <link rel="stylesheet" href="museum/game.css">
 <link rel="stylesheet" href="museum/gaze-note.css">
 </head>
@@ -283,6 +284,7 @@ canvas:active { cursor: grabbing; }
     </nav>
     <label class="catalogue-search" id="catalogue-search" hidden><input id="work-search" type="search" aria-label="搜索作品或作者" placeholder="搜索作品或作者"><span id="catalogue-count" aria-live="polite"></span></label>
     <div id="exhibits" aria-label="展品"></div>
+    <p id="search-empty" hidden>没有找到符合条件的作品。 <button type="button" id="search-reset"></button></p>
     </div>
   </aside>
 </dialog>
@@ -436,7 +438,9 @@ canvas:active { cursor: grabbing; }
     </div>
     <button type="button" id="archive-zoom" aria-pressed="false">放大细读</button>
     <button type="button" id="archive-roll-detail" aria-pressed="false" hidden>放大细读</button>
+    <button id="archive-go-to-passage" type="button" hidden>到案前看这一段</button>
     <button type="button" id="archive-body" hidden>回到正文</button>
+    <button type="button" id="archive-compare" aria-haspopup="dialog" aria-controls="passage-comparison" hidden>同句对读</button>
   </div>
   <div id="archive-surface" tabindex="0" aria-label="馆藏影像，可在放大后拖移或滚动">
     <img id="archive-viewer-image" alt="" draggable="false">
@@ -450,6 +454,16 @@ canvas:active { cursor: grabbing; }
     <details id="archive-roll-sources" hidden><summary>原始影像资料</summary><div id="archive-roll-originals"></div></details>
   </footer>
 </dialog>
+<dialog id="passage-comparison" aria-labelledby="passage-title" aria-describedby="passage-line">
+  <header><h2 id="passage-title">《兰亭序》同句对读</h2><button type="button" id="passage-close" autofocus>返回原卷</button></header>
+  <p id="passage-line">是日也，天朗氣清，惠風和暢。</p>
+  <p class="passage-hint">朱色小标指向「是日也」一行，左右各留两行。</p>
+  <div class="passage-switch" role="group" aria-label="选择版本">
+    <button type="button" data-version="lanting-shenlong">神龙本</button>
+    <button type="button" data-version="lanting-dingwu">定武本</button>
+  </div>
+  <div id="passage-plates"></div>
+</dialog>
 <dialog id="position-share" class="museum-dialog" aria-labelledby="position-share-title" aria-describedby="position-share-help">
   <div class="dialog-head"><h2 id="position-share-title">分享当前位置</h2><button id="position-share-close" type="button">关闭</button></div>
   <div class="position-share-body">
@@ -460,6 +474,7 @@ canvas:active { cursor: grabbing; }
   </div>
 </dialog>
 <script src="museum/catalog.js"></script>
+<script src="museum/search.js"></script>
 <script src="museum/architecture.js"></script>
 <script src="museum/rooms.js"></script>
 <script src="museum/collection.js"></script>
@@ -483,6 +498,7 @@ canvas:active { cursor: grabbing; }
 <script src="museum/library.js"></script>
 <script src="museum/reader-data.js"></script>
 <script src="museum/roll-reader.js"></script>
+<script src="museum/passage-comparison.js"></script>
 <script src="museum/reader.js"></script>
 <script>
 "use strict";
@@ -819,6 +835,10 @@ const xrButton = document.getElementById("xr");
 const filter = document.getElementById("filter");
 const exhibitList = document.getElementById("exhibits");
 const workSearch = document.getElementById("work-search");
+const catalogueIndex = new Map(exhibits.map(item => [item.id, MuseumSearch.indexText(item.id, [
+  item.title, ...(item.archive?.aliases || []), item.author, item.date, item.script, item.era,
+  ...Object.values(MuseumCatalog.notes[item.id]?.roles || {})
+])]));
 const positionList = document.getElementById("positions");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const eyeHeight = 1.65;
@@ -1489,16 +1509,16 @@ function orderedExhibits() {
 }
 
 function filterItems() {
-  const words = (workSearch.value || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
-  return orderedExhibits().filter(item => {
-    const text = [item.title,...(item.archive?.aliases || []),item.author,item.date,item.script,item.era,...Object.values(window.MuseumCatalog?.notes[item.id]?.roles || {})].join(" ").toLowerCase();
-    return (!filter.value || item[mode] === filter.value) && words.every(word => text.includes(word));
-  });
+  const words = MuseumSearch.terms(workSearch.value);
+  return orderedExhibits().filter(item => (!filter.value || item[mode] === filter.value)
+    && MuseumSearch.matches(catalogueIndex.get(item.id), words));
 }
 
 function refreshExhibits() {
   const items = filterItems();
   document.getElementById("catalogue-count").textContent = items.length + " / " + exhibits.length + " 件";
+  document.getElementById("search-empty").hidden = items.length > 0;
+  document.getElementById("search-reset").textContent = filter.value ? "取消当前筛选" : "清除搜索";
   exhibitList.replaceChildren(...items.map(item => {
     const button = action("", () => museum ? museum.locate(item) : choose(item, true), item.id === selected.id);
     button.className = "exhibit";
@@ -1535,6 +1555,8 @@ function choose(item, walk = false) {
     return index ? [" · ", link] : [link];
   }));
   const positions = (item.placementId ? item.stops : []).map((stop, index) => action(stop.label, () => goTo(index)));
+  const passage = MuseumCatalog.notes[item.id]?.passage;
+  if (passage && item.scroll?.fixed) positions.push(action("走到" + passage.label, () => museum.goToPassage(item.id, passage)));
   if (museum) positions.push(action("展件记录", () => museum.record(item)));
   if (MuseumReader.available(item)) positions.push(action(MuseumReader.label(item), () => openArchiveImage(item)));
   positionList.replaceChildren(...positions);
@@ -1576,6 +1598,12 @@ document.querySelectorAll("[data-mode]").forEach(button => button.addEventListen
 }));
 filter.addEventListener("change", refreshExhibits);
 workSearch.addEventListener("input", refreshExhibits);
+document.getElementById("search-reset").addEventListener("click", () => {
+  if (filter.value) filter.value = "";
+  else workSearch.value = "";
+  refreshExhibits();
+  workSearch.focus();
+});
 document.getElementById("catalogue-search").hidden = !archiveRecords.length;
 function buildMuseumTextures() {
   let randomState = 18641976;

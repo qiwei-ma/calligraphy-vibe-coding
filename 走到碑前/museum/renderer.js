@@ -96,6 +96,7 @@ function createRenderer(canvas) {
   const geometryBudget = 48 * 1024 * 1024;
   const defaultUV = [0,1,1,1,1,0,0,1,1,0,0,0];
   let frame = 0, geometryBytes = 0, disposed = false;
+  let pictureObserver;
   const planes = Array.from({length:6}, () => new Float64Array(4));
   const clip = new Float64Array(16);
 
@@ -229,6 +230,7 @@ function createRenderer(canvas) {
       gl.uniform1i(variables.stoneSurface, Boolean(face.relief));
       gl.bindTexture(gl.TEXTURE_2D,texture || materialCache.placeholder);
       gl.drawArrays(gl.TRIANGLES,face.first,face.count);
+      if (pictureObserver && face.picturePlacement) pictureObserver(face,material?.key);
     }
     opaque.forEach(drawFace);
     const depth = ({center: [x,y,z]}) => view[2]*x+view[6]*y+view[10]*z;
@@ -283,7 +285,7 @@ function createRenderer(canvas) {
     }
     rooms.clear();
   }
-  return {gl, draw, desktop, dispose};
+  return {gl, draw, desktop, dispose, observePictures(observer) { pictureObserver = observer; }};
 }
 
 // The WebGL objects belong to the context; visitor, guide and reading states remain in the app.

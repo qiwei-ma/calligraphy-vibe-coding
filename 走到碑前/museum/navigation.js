@@ -65,6 +65,22 @@ window.MuseumNavigation = (() => {
     const stop = originalStops[room]?.[Number(parts[1])];
     return stop ? [room,stop,parts[3]].join(".") : null;
   }
+  function photographedRange(mount,roll) {
+    return {
+      left:mount.x + roll.offset - roll.length/2 + (roll.scale.imageOffset ?? 0),
+      width:roll.scale.imageWidth ?? roll.length
+    };
+  }
+  // The reading side of each fixed desk has a walkable aisle parallel to its photograph.
+  function passageAnchor(mount,focus) {
+    if(!mount?.fixed || !focus || !Number.isFinite(focus.u) || focus.u<0 || focus.u>1) return null;
+    const roll=mount.rolls[(focus.roll ?? 1)-1];
+    if(!roll) return null;
+    const {left,width}=photographedRange(mount,roll);
+    if(!(width>0)) return null;
+    const x=left+focus.u*width;
+    return {x,z:mount.z+mount.caseDepth/2+.65,lookAt:[x,mount.y,mount.z]};
+  }
   // Convert the camera's sightline on a physical desk into the same image UVs
   // as the geometry. Silk outside a scan and the gap between two rolls are
   // resolved to the nearest photographed edge, never stretched across it.
@@ -81,9 +97,8 @@ window.MuseumNavigation = (() => {
     }
     let nearest = Infinity, focus = null;
     mount.rolls.forEach((roll,i) => {
-      const width = roll.scale.imageWidth ?? roll.length;
+      const {left,width}=photographedRange(mount,roll);
       if (!(width > 0)) return;
-      const left = mount.x + roll.offset - roll.length/2 + (roll.scale.imageOffset ?? 0);
       const clamped = Math.min(left+width,Math.max(left,x));
       const distance = Math.abs(x-clamped);
       if (distance < nearest) {
@@ -139,6 +154,8 @@ window.MuseumNavigation = (() => {
   }
   function historyController(host, adapter) {
     let applying=false, handledHash=null, readerOrigin=false, afterClosing=null;
+    let closingComparison=false;
+    const comparison=host.MuseumPassageComparison;
     const own = () => {
       const entry=host.history.state?.museum;
       return entry?.layout === layout && entry.hash === host.location.hash ? entry : null;
@@ -146,6 +163,7 @@ window.MuseumNavigation = (() => {
     function write(method,route,origin=readerOrigin) {
       const hash = serialize(route);
       const state = {museum:{layout,hash,snapshot:adapter.snapshot(),readerOrigin:origin}};
+      if(route.read && comparison?.selected && own()?.comparison) state.museum.comparison=comparison.selected;
       try {
         host.history[method](state,"",hash || host.location.pathname + host.location.search);
       } catch {
@@ -173,13 +191,35 @@ window.MuseumNavigation = (() => {
       readerOrigin=true;
       write("pushState",adapter.current(),true);
     }
+    function openComparison(version) {
+      if(comparison.selected) return;
+      remember();
+      const entry=own();
+      if(!comparison.show(version) || !entry) return;
+      // One modal step at exactly the same reading position, including on file://.
+      // Changing editions inside this comparison replaces its state.
+      try { host.history.pushState({museum:{...entry,comparison:version}},""); } catch {}
+    }
+    function closeComparison() {
+      if(closingComparison || !comparison.selected) return;
+      if(own()?.comparison) {
+        closingComparison=true;
+        host.history.back();
+      } else comparison.hide();
+    }
     function finishClosing() {
       const callback=afterClosing;
       afterClosing=null;
       callback?.();
     }
     function readerClosed() {
-      if(applying || !parse(host.location.hash).read) return;
+      if(applying) return;
+      if(!parse(host.location.hash).read) {
+        // A file viewer can reject URL changes while still allowing the modal to open.
+        readerOrigin=false;
+        finishClosing();
+        return;
+      }
       if(readerOrigin && own()?.readerOrigin) {
         host.history.back();
       } else {
@@ -190,11 +230,16 @@ window.MuseumNavigation = (() => {
     }
     function apply(initial=false) {
       const entry=own(), route=parse(host.location.hash);
+      const sameReaderLayer=!initial && route.read && (entry?.comparison || comparison?.selected)
+        && entry?.hash===serialize(adapter.current());
       handledHash=host.location.hash;
+      closingComparison=false;
       applying=true;
       try {
         readerOrigin=entry?.readerOrigin || false;
-        if(!initial || entry || Object.keys(route).length) adapter.restore(route,entry?.snapshot || null);
+        if(!sameReaderLayer && (!initial || entry || Object.keys(route).length)) adapter.restore(route,entry?.snapshot || null);
+        if(entry?.comparison && route.read) comparison?.show(entry.comparison);
+        else comparison?.hide();
         write("replaceState",adapter.current());
       } finally {applying=false;}
       if(!route.read)finishClosing();
@@ -202,7 +247,7 @@ window.MuseumNavigation = (() => {
     host.addEventListener("popstate",()=>apply());
     host.addEventListener("hashchange",()=>{if(host.location.hash!==handledHash)apply();});
     host.addEventListener("pagehide",remember);
-    return {start:()=>apply(true),share(){remember();return sharedPosition(host.location.href,adapter.current(),adapter.snapshot());},remember,sceneChanged,openReader,readerClosed,afterReaderClose(fn){afterClosing=fn;}};
+    return {start:()=>apply(true),share(){remember();return sharedPosition(host.location.href,adapter.current(),adapter.snapshot());},remember,sceneChanged,openReader,readerClosed,openComparison,closeComparison,afterReaderClose(fn){afterClosing=fn;}};
   }
-  return {layout,parse,serialize,stopFromSave,placementFromSave,paperFocus,sharedPosition,installShare,historyController};
+  return {layout,parse,serialize,stopFromSave,placementFromSave,paperFocus,passageAnchor,sharedPosition,installShare,historyController};
 })();

@@ -9,7 +9,7 @@ const base = path.resolve(__dirname, "../..");
 const read = name => fs.readFileSync(path.join(base, name), "utf8");
 const ctx = vm.createContext({console});
 ctx.window = ctx;
-for (const name of ["catalog", "architecture", "assets-index", "scroll-editions", "scroll-scale", "rooms", "path"]) {
+for (const name of ["catalog", "architecture", "assets-index", "scroll-editions", "scroll-scale", "navigation", "rooms", "path"]) {
   vm.runInContext(read("museum/" + name + ".js"), ctx);
 }
 const html = read("Walk_into_the_Calligraphy_Gallery.html");
